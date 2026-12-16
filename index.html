@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Reading Ôn Thi" />
+  <link rel="manifest" href="manifest.json" />
+  <title>APTIS Reading · Ôn Thi Tổng Hợp (Bộ ĐỌC)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.55; font-size: 15px;
+      overflow-x: hidden;
+    }
+    button, select, input, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 820px; margin: 0 auto;
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand-title { font-size: 16px; font-weight: 800; color: var(--primary); letter-spacing: -0.01em; }
+    .brand-sub { font-size: 11.5px; color: var(--text-soft); font-weight: 500; }
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .icon-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 11px; border-radius: 999px;
+      background: var(--surface-2); color: var(--text);
+      font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .icon-btn.primary-tint { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .badge-count {
+      background: var(--primary); color: #fff;
+      font-size: 11px; font-weight: 700;
+      padding: 1px 6px; border-radius: 999px; min-width: 18px; text-align: center;
+    }
+
+    .part-nav-wrap { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .part-nav {
+      max-width: 820px; margin: 0 auto;
+      padding: 8px 12px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    }
+    .part-nav::-webkit-scrollbar { display: none; }
+    .part-tab {
+      flex: 0 0 auto; padding: 8px 13px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; color: var(--text-muted); background: var(--surface-2);
+      white-space: nowrap;
+    }
+    .part-tab.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25); }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 14px 12px 64px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px;
+      box-shadow: var(--shadow); margin-bottom: 12px;
+    }
+    .progress-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius); padding: 13px 15px; margin-bottom: 12px;
+    }
+    .progress-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .progress-title { font-weight: 800; font-size: 14.5px; color: var(--primary); }
+    .progress-stats { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+    .progress-bar-bg { height: 8px; border-radius: 999px; background: #dbeafe; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #10b981); border-radius: 999px; transition: width 0.3s ease; }
+    .gentle-tip {
+      margin-top: 9px; padding: 8px 11px; border-radius: 10px;
+      background: var(--amber-soft); border: 1px solid var(--amber-border);
+      color: #92400e; font-size: 12.5px; font-weight: 500;
+    }
+
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .mode-btn {
+      padding: 11px 10px; border-radius: 12px; background: var(--surface);
+      border: 1.5px solid var(--border); font-size: 13.5px; font-weight: 700; color: var(--text-muted); text-align: center;
+    }
+    .mode-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+    .test-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .test-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; flex: 1; }
+    .test-pill {
+      flex: 0 0 auto; padding: 7px 12px; border-radius: 999px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      font-size: 13px; font-weight: 700; color: var(--text-muted);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .test-pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .test-pill .done-mark { color: #10b981; font-weight: 900; }
+    .reset-btn {
+      padding: 7px 11px; border-radius: 999px; background: var(--rose-soft); color: var(--rose);
+      border: 1px solid var(--rose-border); font-size: 12.5px; font-weight: 700; white-space: nowrap;
+    }
+
+    .step-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+    .step-pill {
+      padding: 8px 4px; border-radius: 10px; background: var(--surface);
+      border: 1.5px solid var(--border); font-size: 12px; font-weight: 700; color: var(--text-muted); text-align: center; line-height: 1.25;
+    }
+    .step-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .step-pill.locked { opacity: 0.55; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 16px; border-radius: 11px; font-weight: 700; font-size: 14px; }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-emerald { background: var(--emerald); color: #fff; width: 100%; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; width: auto; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+
+    .timer-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 9px 12px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border);
+      margin-bottom: 12px; font-size: 13px;
+    }
+    .timer-clock { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--primary); font-size: 15px; }
+
+    .score-banner { padding: 14px; border-radius: 12px; background: var(--emerald-soft); border: 1.5px solid var(--emerald-border); margin-bottom: 14px; }
+    .score-banner.warn { background: var(--amber-soft); border-color: var(--amber-border); }
+    .score-big { font-size: 19px; font-weight: 800; color: var(--emerald); }
+    .score-banner.warn .score-big { color: var(--amber); }
+
+    .p1-item { padding: 12px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); margin-bottom: 10px; }
+    .p1-item.status-ok { border-color: var(--emerald-border); background: var(--emerald-soft); }
+    .p1-item.status-retry { border-color: var(--amber-border); background: var(--amber-soft); }
+    .p1-item.status-bad { border-color: var(--rose-border); background: var(--rose-soft); }
+    .p1-sentence { font-size: 15.5px; font-weight: 500; margin-bottom: 10px; line-height: 1.6; }
+    .blank-slot {
+      display: inline-block; min-width: 74px; padding: 1px 10px;
+      border-bottom: 2px solid var(--primary); background: var(--primary-soft); color: var(--primary);
+      border-radius: 6px; font-weight: 800; text-align: center;
+    }
+    .opt-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .opt-pill { padding: 9px 6px; border-radius: 10px; background: var(--surface-2); border: 1.5px solid var(--border); font-weight: 700; font-size: 14px; text-align: center; }
+    .opt-pill.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .opt-pill.correct-ans { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .opt-pill.wrong-ans { background: var(--rose); color: #fff; border-color: var(--rose); }
+
+    .intro-box { padding: 11px 13px; border-radius: 10px; background: var(--primary-soft); border-left: 4px solid var(--primary); margin-bottom: 12px; font-size: 14.5px; }
+    .order-item { display: flex; align-items: stretch; gap: 8px; padding: 10px 11px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--surface); margin-bottom: 8px; }
+    .order-item.selected-swap { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18); }
+    .order-item.status-ok { border-color: var(--emerald-border); background: var(--emerald-soft); }
+    .order-item.status-retry { border-color: var(--amber-border); background: var(--amber-soft); }
+    .order-num { flex: 0 0 28px; height: 28px; border-radius: 8px; background: var(--surface-2); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+    .order-text { flex: 1; font-size: 14.5px; line-height: 1.5; cursor: pointer; }
+    .order-controls { display: flex; flex-direction: column; gap: 4px; justify-content: center; }
+    .move-btn { width: 32px; height: 28px; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--border); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .move-btn:disabled { opacity: 0.3; cursor: default; }
+
+    .sticky-people { position: sticky; top: 54px; z-index: 25; background: var(--bg); padding: 6px 0 10px; }
+    .people-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+    .person-tab { padding: 8px 4px; border-radius: 10px; background: var(--surface); border: 1.5px solid var(--border); font-weight: 800; font-size: 12.5px; color: var(--text-muted); text-align: center; }
+    .person-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .person-box { background: var(--surface); border: 1.5px solid var(--primary-border); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; line-height: 1.6; max-height: 220px; overflow-y: auto; box-shadow: var(--shadow); }
+    .p3-qcard { padding: 12px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); margin-bottom: 9px; }
+    .p3-qcard.status-ok { border-color: var(--emerald-border); background: var(--emerald-soft); }
+    .p3-qcard.status-retry { border-color: var(--amber-border); background: var(--amber-soft); }
+    .abcd-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+    .abcd-btn { padding: 8px 4px; border-radius: 9px; background: var(--surface-2); border: 1.5px solid var(--border); font-weight: 800; font-size: 13px; }
+    .abcd-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .abcd-btn.correct-ans { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .abcd-btn.wrong-ans { background: var(--rose); color: #fff; border-color: var(--rose); }
+
+    .heading-select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface); font-weight: 600; font-size: 14px; margin-top: 10px; }
+    .heading-select:focus { outline: none; border-color: var(--primary); }
+
+    .study-tip { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; font-size: 13.5px; color: #1e3a8a; white-space: pre-line; }
+    .study-vi { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px dashed #cbd5e1; font-size: 13.5px; color: var(--text-muted); white-space: pre-line; }
+    .vocab-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .vocab-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 13px; }
+    .vocab-save-btn { padding: 3px 8px; border-radius: 6px; background: var(--primary); color: #fff; font-size: 11.5px; font-weight: 700; }
+    .vocab-save-btn.saved { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .master-btn { padding: 6px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 700; background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+    .master-btn.mastered { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .kw-mark { background: #fef08a; color: #713f12; padding: 0 3px; border-radius: 4px; font-weight: 700; }
+
+    .fc-box {
+      min-height: 210px; padding: 24px 18px; border-radius: 16px; border: 2px solid var(--primary-border);
+      background: linear-gradient(160deg, #ffffff 0%, #eff6ff 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; cursor: pointer; box-shadow: var(--shadow-md); user-select: none;
+    }
+    .fc-word { font-size: 24px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .fc-meaning { font-size: 19px; font-weight: 700; color: var(--emerald); }
+    .fc-hint { font-size: 12.5px; color: var(--text-soft); margin-top: 10px; }
+
+    .sub-tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; }
+    .sub-tab { flex: 1; min-width: 105px; padding: 9px 10px; border-radius: 10px; background: var(--surface); border: 1.5px solid var(--border); font-size: 13px; font-weight: 700; color: var(--text-muted); text-align: center; white-space: nowrap; }
+    .sub-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+    .filter-pill { padding: 6px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+    .filter-pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel { background: var(--surface); border-radius: 16px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .input-field { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface); margin-bottom: 8px; }
+    .input-field:focus { outline: none; border-color: var(--primary); }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 600; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.2s; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+    .muted { color: var(--text-soft); font-size: 13px; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">🎯 APTIS Reading · Ôn Thi Tổng Hợp</span>
+        <span class="brand-sub">Bộ ĐỌC · P1(5) · P2(15) · P3(9) · P4(11)</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn primary-tint" onclick="switchTab('vocab')">
+          📚 <span id="topVocabCount" class="badge-count">0</span>
+        </button>
+        <button class="icon-btn" onclick="openBackupModal()">⚙️ Sao lưu</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="part-nav-wrap">
+    <div class="part-nav" id="partNav"></div>
+  </nav>
+
+  <main class="container" id="appRoot"></main>
+
+  <div class="modal-backdrop" id="backupModal" onclick="if(event.target===this) closeBackupModal()">
+    <div class="modal-panel">
+      <div class="flex-between" style="margin-bottom: 12px;">
+        <h3 style="margin:0; font-size:17px;">⚙️ Sao lưu &amp; Chuyển máy</h3>
+        <button class="icon-btn" onclick="closeBackupModal()">✕ Đóng</button>
+      </div>
+      <p class="muted" style="margin-top:0;">Tiến độ học và Sổ Từ Vựng của bộ Ôn Thi Tổng Hợp được lưu riêng trên máy này. Chuyển sang điện thoại/máy tính khác trong 5 giây:</p>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <button class="btn btn-primary btn-sm" style="flex:1;" onclick="copyBackupCode()">📋 Copy mã sao lưu</button>
+        <button class="btn btn-outline btn-sm" style="flex:1;" onclick="downloadBackupJson()">📤 Tải file .json</button>
+      </div>
+      <label style="font-size:13px; font-weight:700; display:block; margin:10px 0 5px;">📥 Khôi phục từ mã sao lưu:</label>
+      <textarea id="restoreCodeInput" class="input-field" rows="3" placeholder="Dán mã sao lưu hoặc JSON vào đây..."></textarea>
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <button class="btn btn-emerald btn-sm" style="flex:1;" onclick="restoreFromCode()">✓ Khôi phục ngay</button>
+        <label class="btn btn-outline btn-sm" style="flex:1; cursor:pointer; margin:0;">
+          📂 Nhập file .json
+          <input type="file" accept=".json" style="display:none;" onchange="importBackupJson(event)" />
+        </label>
+      </div>
+      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+      <button class="btn btn-sm" style="width:100%; background:var(--rose-soft); color:var(--rose); border:1px solid var(--rose-border);" onclick="resetAllProgressKeepVocab()">
+        ↺ Xóa tiến độ làm bài (giữ nguyên Sổ Từ Vựng)
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script>
+    const STORAGE_KEY = "aptis_reading_on_thi_2026_v1";
+    const DATA = window.APTIS_READING_UPDATE_DATA;
+
+    function defaultState() {
+      return {
+        activeTab: "part1",
+        mode: "practice",
+        activeTestByPart: {
+          part1: DATA.part1[0].id,
+          part2: DATA.part2[0].id,
+          part3: DATA.part3[0].id,
+          part4: DATA.part4[0].id
+        },
+        activeStep: 1,
+        drillSub: "tips",
+        drillFilter: "all",
+        drillTestFilter: "all",
+        vocabSub: "list",
+        vocabFilter: "all",
+        vocabSearch: "",
+        progress: {},
+        masteredItems: {},
+        masteredPartVocab: {},
+        savedVocab: []
+      };
+    }
+
+    let state = loadState();
+
+    const ui = {
+      p2SwapIdx: {},
+      p3ActivePerson: "A",
+      viOpen: {},
+      viAllOpen: false,
+      b4ShowKw: true,
+      b4ShowVi: false,
+      b4ShowAns: false,
+      timerSec: 0,
+      timerRunning: false,
+      timerHandle: null,
+      fcFilter: "unmastered",
+      fcIndex: 0,
+      fcFlipped: false,
+      vFcIndex: 0,
+      vFcFlipped: false,
+      mixItems: null,
+      mixPart: null,
+      mixAnswers: {},
+      mixSubmitted: false,
+      mixShowText: {},
+      vQuiz: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        return Object.assign(def, parsed, {
+          activeTestByPart: Object.assign(def.activeTestByPart, parsed.activeTestByPart || {})
+        });
+      } catch (e) { return defaultState(); }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateTopBadges();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function jsStr(str) {
+      return esc(String(str == null ? "" : str).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\r?\n/g, "\\n"));
+    }
+
+    function highlightKeywords(text, keywords, enabled) {
+      let safe = esc(text);
+      if (!enabled || !keywords || !keywords.length) return safe;
+      const sorted = [...keywords].filter(Boolean).sort((a, b) => b.length - a.length);
+      sorted.forEach(kw => {
+        const parts = kw.split("...").map(s => s.trim()).filter(s => s.length >= 3);
+        parts.forEach(p => {
+          const escapedP = esc(p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          try {
+            safe = safe.replace(new RegExp(`(${escapedP})`, "gi"), '<span class="kw-mark">$1</span>');
+          } catch (e) {}
+        });
+      });
+      return safe;
+    }
+
+    function speakEN(text) {
+      if (!("speechSynthesis" in window)) { showToast("Trình duyệt không hỗ trợ phát âm."); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-GB";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function getPartTests(partKey) { return DATA[partKey] || []; }
+    function getActiveTest(partKey) {
+      const list = getPartTests(partKey);
+      const id = state.activeTestByPart[partKey];
+      return list.find(t => t.id === id) || list[0];
+    }
+
+    function getProg(testId) {
+      if (!state.progress[testId]) {
+        state.progress[testId] = { b1Ans: {}, b1Done: false, b1Score: null, b2Ans: {}, b2Done: false, b2Score: null };
+      }
+      return state.progress[testId];
+    }
+
+    function getItemIdsForTest(partKey, test) {
+      if (partKey === "part1") return test.items.map(i => i.id);
+      if (partKey === "part2") return [test.id];
+      if (partKey === "part3") return test.questions.map(q => q.id);
+      if (partKey === "part4") return test.paragraphs.map(p => p.id);
+      return [];
+    }
+
+    function getPartStats(partKey) {
+      const list = getPartTests(partKey);
+      let submittedTests = 0, totalItems = 0, mastered = 0;
+      list.forEach(t => {
+        if (getProg(t.id).b1Done) submittedTests++;
+        const ids = getItemIdsForTest(partKey, t);
+        totalItems += ids.length;
+        ids.forEach(id => { if (state.masteredItems[id]) mastered++; });
+      });
+      return { submittedTests, totalTests: list.length, totalItems, mastered };
+    }
+
+    function getPartVocabBank(partKey) {
+      const seen = new Set(), list = [];
+      const add = (v, source) => {
+        const k = (v.word || "").trim().toLowerCase();
+        if (!k || seen.has(k)) return;
+        seen.add(k);
+        list.push({ key: k, word: v.word, meaning: v.meaning, source });
+      };
+      if (partKey === "part1" || partKey === "all") {
+        DATA.part1.forEach(t => t.items.forEach(it => (it.vocab || []).forEach(v => add(v, `Part 1 · ${t.label}`))));
+      }
+      if (partKey === "part2" || partKey === "all") {
+        DATA.part2.forEach(t => (t.vocab || []).forEach(v => add(v, `Part 2 · ${t.label}`)));
+      }
+      if (partKey === "part3" || partKey === "all") {
+        DATA.part3.forEach(t => {
+          t.people.forEach(p => (p.vocab || []).forEach(v => add(v, `Part 3 · ${t.label}`)));
+          t.questions.forEach(q => (q.vocab || []).forEach(v => add(v, `Part 3 · ${t.label}`)));
+        });
+      }
+      if (partKey === "part4" || partKey === "all") {
+        DATA.part4.forEach(t => t.paragraphs.forEach(p => (p.vocab || []).forEach(v => add(v, `Part 4 · ${t.label}`))));
+      }
+      return list;
+    }
+
+    function isVocabSaved(word) {
+      const k = word.trim().toLowerCase();
+      return state.savedVocab.some(v => v.word.trim().toLowerCase() === k);
+    }
+
+    function toggleSaveVocab(word, meaning, source) {
+      const k = word.trim().toLowerCase();
+      const idx = state.savedVocab.findIndex(v => v.word.trim().toLowerCase() === k);
+      if (idx >= 0) {
+        state.savedVocab.splice(idx, 1);
+        showToast(`Đã bỏ lưu "${word}"`);
+      } else {
+        state.savedVocab.unshift({
+          id: "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          word: word.trim(), meaning: meaning.trim(), source: source || "Tự thêm", mastered: false
+        });
+        showToast(`Đã lưu "${word}" vào Sổ Từ Vựng!`);
+      }
+      saveState(); render();
+    }
+
+    function toggleMasterItem(itemId) {
+      if (state.masteredItems[itemId]) delete state.masteredItems[itemId];
+      else state.masteredItems[itemId] = true;
+      saveState(); render();
+    }
+
+    function toggleTimer() {
+      if (ui.timerRunning) { clearInterval(ui.timerHandle); ui.timerRunning = false; }
+      else {
+        ui.timerRunning = true;
+        ui.timerHandle = setInterval(() => {
+          ui.timerSec++;
+          const el = document.getElementById("timerDisplay");
+          if (el) el.textContent = formatTime(ui.timerSec);
+        }, 1000);
+      }
+      render();
+    }
+    function resetTimer() { clearInterval(ui.timerHandle); ui.timerRunning = false; ui.timerSec = 0; render(); }
+    function formatTime(sec) { return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`; }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      state.drillTestFilter = "all";
+      ui.p2SwapIdx = {}; ui.p3ActivePerson = "A"; ui.mixItems = null; ui.fcIndex = 0; ui.fcFlipped = false;
+      if (tab !== "vocab") {
+        const prog = getProg(getActiveTest(tab).id);
+        if (state.activeStep === 2 && !prog.b1Done) state.activeStep = 1;
+      }
+      saveState(); render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function switchMode(mode) { state.mode = mode; ui.fcIndex = 0; ui.fcFlipped = false; saveState(); render(); }
+    function selectTest(partKey, testId) {
+      state.activeTestByPart[partKey] = testId;
+      ui.p2SwapIdx = {}; ui.p3ActivePerson = "A";
+      const prog = getProg(testId);
+      if (state.activeStep === 2 && !prog.b1Done) state.activeStep = 1;
+      saveState(); render();
+    }
+    function selectStep(step) {
+      const test = getActiveTest(state.activeTab);
+      if (step === 2 && !getProg(test.id).b1Done) { showToast("Hãy nộp bài Bước 1 (Thi thật) trước khi sang Bước 2 nhé!"); return; }
+      state.activeStep = step; ui.p2SwapIdx = {}; saveState(); render();
+    }
+    function resetCurrentTestPart() {
+      const partKey = state.activeTab;
+      const test = getActiveTest(partKey);
+      if (!confirm(`Làm lại ${test.label} (${partKey.replace("part","Part ")})?\nChỉ xóa bài làm B1 & B2 của đề này, giữ nguyên các đề khác và toàn bộ Sổ Từ Vựng.`)) return;
+      state.progress[test.id] = { b1Ans: {}, b1Done: false, b1Score: null, b2Ans: {}, b2Done: false, b2Score: null };
+      state.activeStep = 1; ui.p2SwapIdx = {}; saveState();
+      showToast(`Đã làm mới ${test.label}`); render();
+    }
+
+    function getActiveAnsObj(testId) {
+      const prog = getProg(testId);
+      return state.activeStep === 2 ? prog.b2Ans : prog.b1Ans;
+    }
+    function isCurrentStepLocked(testId) {
+      const prog = getProg(testId);
+      return (state.activeStep === 1 && prog.b1Done) || (state.activeStep === 2 && prog.b2Done);
+    }
+
+    function setP1Ans(testId, itemId, opt) {
+      if (isCurrentStepLocked(testId)) return;
+      getActiveAnsObj(testId)[itemId] = opt;
+      saveState(); render();
+    }
+    function ensureP2Order(ansObj, task) {
+      if (!Array.isArray(ansObj[task.id]) || ansObj[task.id].length !== 5) ansObj[task.id] = [...task.scrambled];
+      return ansObj[task.id];
+    }
+    function moveP2(taskId, fromIdx, delta) {
+      if (isCurrentStepLocked(taskId)) return;
+      const task = getActiveTest("part2");
+      const arr = ensureP2Order(getActiveAnsObj(taskId), task);
+      const toIdx = fromIdx + delta;
+      if (toIdx < 0 || toIdx >= arr.length) return;
+      [arr[fromIdx], arr[toIdx]] = [arr[toIdx], arr[fromIdx]];
+      delete ui.p2SwapIdx[taskId];
+      saveState(); render();
+    }
+    function tapSwapP2(taskId, idx) {
+      if (isCurrentStepLocked(taskId)) return;
+      if (ui.p2SwapIdx[taskId] === undefined) { ui.p2SwapIdx[taskId] = idx; render(); return; }
+      const prev = ui.p2SwapIdx[taskId];
+      if (prev === idx) { delete ui.p2SwapIdx[taskId]; render(); return; }
+      const task = getActiveTest("part2");
+      const arr = ensureP2Order(getActiveAnsObj(taskId), task);
+      [arr[prev], arr[idx]] = [arr[idx], arr[prev]];
+      delete ui.p2SwapIdx[taskId];
+      saveState(); render();
+    }
+    function setP3Ans(testId, qId, letter) {
+      if (isCurrentStepLocked(testId)) return;
+      getActiveAnsObj(testId)[qId] = letter;
+      saveState(); render();
+    }
+    function setP4Ans(testId, paraId, heading) {
+      if (isCurrentStepLocked(testId)) return;
+      getActiveAnsObj(testId)[paraId] = heading;
+      saveState(); render();
+    }
+
+    function evaluatePart(partKey, test, ansObj) {
+      if (partKey === "part1") {
+        let correct = 0, details = {};
+        test.items.forEach(it => { const ok = ansObj[it.id] === it.answer; details[it.id] = ok; if (ok) correct++; });
+        return { correct, total: 5, aptis: correct * 2, maxAptis: 10, details };
+      }
+      if (partKey === "part2") {
+        const arr = Array.isArray(ansObj[test.id]) ? ansObj[test.id] : test.scrambled;
+        const posOk = test.correctOrder.map((s, i) => arr[i] === s);
+        const correct = posOk.filter(Boolean).length;
+        return { correct, total: 5, aptis: correct, maxAptis: 5, details: { [test.id]: posOk } };
+      }
+      if (partKey === "part3") {
+        let correct = 0, details = {};
+        test.questions.forEach(q => { const ok = ansObj[q.id] === q.answer; details[q.id] = ok; if (ok) correct++; });
+        return { correct, total: 7, aptis: correct * 2, maxAptis: 14, details };
+      }
+      if (partKey === "part4") {
+        let correct = 0, details = {};
+        test.paragraphs.forEach(p => { const ok = ansObj[p.id] === p.answer; details[p.id] = ok; if (ok) correct++; });
+        return { correct, total: 7, aptis: correct * 2, maxAptis: 14, details };
+      }
+      return { correct: 0, total: 0, aptis: 0, maxAptis: 0, details: {} };
+    }
+
+    function submitStep1() {
+      const partKey = state.activeTab;
+      const test = getActiveTest(partKey);
+      const prog = getProg(test.id);
+      if (partKey === "part2") ensureP2Order(prog.b1Ans, test);
+      const res = evaluatePart(partKey, test, prog.b1Ans);
+      prog.b1Done = true;
+      prog.b1Score = { correct: res.correct, total: res.total, aptis: res.aptis, maxAptis: res.maxAptis };
+      prog.b2Ans = JSON.parse(JSON.stringify(prog.b1Ans));
+      prog.b2Done = false; prog.b2Score = null;
+      if (ui.timerRunning) toggleTimer();
+      saveState();
+      showToast(`Đã nộp Bước 1: ${res.correct}/${res.total} câu đúng (${res.aptis}/${res.maxAptis}đ)`);
+      render(); window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function submitStep2() {
+      const partKey = state.activeTab;
+      const test = getActiveTest(partKey);
+      const prog = getProg(test.id);
+      const res = evaluatePart(partKey, test, prog.b2Ans);
+      prog.b2Done = true;
+      prog.b2Score = { correct: res.correct, total: res.total, aptis: res.aptis, maxAptis: res.maxAptis };
+      saveState();
+      showToast(`Đã chấm Bước 2: ${res.correct}/${res.total} câu đúng!`);
+      render(); window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateTopBadges() {
+      const el = document.getElementById("topVocabCount");
+      if (el) el.textContent = state.savedVocab.length;
+    }
+
+    function renderNav() {
+      const tabs = [
+        { id: "part1", label: `Part 1 · ${DATA.part1.length} đề` },
+        { id: "part2", label: `Part 2 · ${DATA.part2.length} đề` },
+        { id: "part3", label: `Part 3 · ${DATA.part3.length} đề` },
+        { id: "part4", label: `Part 4 · ${DATA.part4.length} đề` },
+        { id: "vocab", label: `📚 Sổ Từ Vựng (${state.savedVocab.length})` }
+      ];
+      document.getElementById("partNav").innerHTML = tabs.map(t => `
+        <button class="part-tab ${state.activeTab === t.id ? "active" : ""}" onclick="switchTab('${t.id}')">${t.label}</button>
+      `).join("");
+    }
+
+    function render() {
+      updateTopBadges();
+      renderNav();
+      const root = document.getElementById("appRoot");
+      if (state.activeTab === "vocab") { root.innerHTML = renderVocabHub(); return; }
+      root.innerHTML = renderPartView(state.activeTab);
+    }
+
+    function getPartTitle(partKey) {
+      return {
+        part1: `Part 1 · Đọc hiểu câu (${DATA.part1.length} đề)`,
+        part2: `Part 2 · Sắp xếp trình tự (${DATA.part2.length} đề)`,
+        part3: `Part 3 · Quan điểm 4 nhân vật (${DATA.part3.length} đề)`,
+        part4: `Part 4 · Matching Heading (${DATA.part4.length} đề)`
+      }[partKey];
+    }
+
+    function renderPartView(partKey) {
+      const stats = getPartStats(partKey);
+      const pct = stats.totalItems ? Math.round((stats.mastered / stats.totalItems) * 100) : 0;
+      const p1Stats = getPartStats("part1");
+      const showGentleTip = partKey !== "part1" && p1Stats.submittedTests < p1Stats.totalTests;
+
+      let html = `
+        <div class="progress-card">
+          <div class="progress-head">
+            <span class="progress-title">${getPartTitle(partKey)}</span>
+            <span class="progress-stats">Đã thi ${stats.submittedTests}/${stats.totalTests} đề · Đã thuộc ${stats.mastered}/${stats.totalItems} mục (${pct}%)</span>
+          </div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+          ${showGentleTip ? `
+            <div class="gentle-tip">
+              💡 <strong>Gợi ý lộ trình:</strong> Bạn mới thi ${p1Stats.submittedTests}/${p1Stats.totalTests} đề Part 1. Nên luyện chắc Part 1 trước để lấy đà nhé!
+            </div>
+          ` : ""}
+        </div>
+
+        <div class="mode-switch">
+          <button class="mode-btn ${state.mode === "practice" ? "active" : ""}" onclick="switchMode('practice')">📝 Luyện ${stats.totalTests} Đề (4 Bước)</button>
+          <button class="mode-btn ${state.mode === "drill" ? "active" : ""}" onclick="switchMode('drill')">🔥 Học thuộc lòng ${stats.totalTests} Đề</button>
+        </div>
+      `;
+      html += state.mode === "practice" ? renderPracticeMode(partKey) : renderDrillMode(partKey);
+      return html;
+    }
+
+    function renderPracticeMode(partKey) {
+      const list = getPartTests(partKey);
+      const test = getActiveTest(partKey);
+      const prog = getProg(test.id);
+
+      let html = `
+        <div class="test-bar">
+          <div class="test-pills">
+            ${list.map(t => {
+              const tp = getProg(t.id);
+              return `
+                <button class="test-pill ${t.id === test.id ? "active" : ""}" onclick="selectTest('${partKey}','${t.id}')">
+                  ${esc(t.label)}${partKey === "part4" && t.shortTitle ? " · " + esc(t.shortTitle.slice(0, 18)) : ""}${tp.b1Done ? ' <span class="done-mark">✓</span>' : ""}
+                </button>
+              `;
+            }).join("")}
+          </div>
+          <button class="reset-btn" onclick="resetCurrentTestPart()">↺ Làm lại ${esc(test.label)}</button>
+        </div>
+
+        <div class="step-pills">
+          <button class="step-pill ${state.activeStep === 1 ? "active" : ""}" onclick="selectStep(1)">B1<br/>Thi thật</button>
+          <button class="step-pill ${state.activeStep === 2 ? "active" : ""} ${!prog.b1Done ? "locked" : ""}" onclick="selectStep(2)">B2<br/>Soát lại</button>
+          <button class="step-pill ${state.activeStep === 3 ? "active" : ""}" onclick="selectStep(3)">B3<br/>Dịch &amp; Nạp từ</button>
+          <button class="step-pill ${state.activeStep === 4 ? "active" : ""}" onclick="selectStep(4)">B4<br/>Phản xạ</button>
+        </div>
+      `;
+
+      if (state.activeStep === 1) html += renderStep1(partKey, test, prog);
+      else if (state.activeStep === 2) html += renderStep2(partKey, test, prog);
+      else if (state.activeStep === 3) html += renderStep3(partKey, test);
+      else html += renderStep4(partKey, test);
+      return html;
+    }
+
+    function renderStep1(partKey, test, prog) {
+      const titleText = test.title || `${test.label} · ${test.topic || test.shortTitle}`;
+      let html = `
+        <div class="timer-strip">
+          <div><strong>${esc(titleText)}</strong> · B1 Thi thật</div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="timer-clock" id="timerDisplay">${formatTime(ui.timerSec)}</span>
+            <button class="btn btn-outline btn-sm" onclick="toggleTimer()">${ui.timerRunning ? "⏸ Dừng" : "⏱ Bấm giờ"}</button>
+            ${ui.timerSec > 0 ? `<button class="btn btn-outline btn-sm" onclick="resetTimer()">↺</button>` : ""}
+          </div>
+        </div>
+      `;
+      if (test.note) {
+        html += `<div class="gentle-tip" style="margin-top:0; margin-bottom:12px;">📌 ${esc(test.note)}</div>`;
+      }
+      if (prog.b1Done && prog.b1Score) {
+        const s = prog.b1Score;
+        html += `
+          <div class="score-banner ${s.correct < s.total ? "warn" : ""}">
+            <div class="score-big">Kết quả B1: ${s.correct}/${s.total} câu đúng (${s.aptis}/${s.maxAptis}đ)</div>
+            <p style="margin:6px 0 10px; font-size:13.5px;">
+              ${s.correct === s.total ? "🎉 Tuyệt đối! Sang Bước 3 để nạp thêm từ vựng và đánh dấu đã thuộc." : "👉 Chưa xem đáp án vội! Hãy sang <strong>Bước 2 · Soát lại</strong> để tự sửa các câu tô vàng."}
+            </p>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="selectStep(2)">Sang B2 · Soát lại →</button>
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="selectStep(3)">Sang B3 · Dịch &amp; Mẹo</button>
+            </div>
+          </div>
+        `;
+      }
+      html += renderInteractiveQuestions(partKey, test, prog.b1Ans, 1, prog.b1Done ? evaluatePart(partKey, test, prog.b1Ans).details : null, prog.b1Done);
+      if (!prog.b1Done) html += `<button class="btn btn-primary" onclick="submitStep1()">✓ Nộp bài Bước 1 &amp; Chấm điểm</button>`;
+      return html;
+    }
+
+    function renderStep2(partKey, test, prog) {
+      const b1Eval = evaluatePart(partKey, test, prog.b1Ans);
+      const b2Eval = prog.b2Done ? evaluatePart(partKey, test, prog.b2Ans) : null;
+      let html = `
+        <div class="card" style="background:var(--amber-soft); border-color:var(--amber-border);">
+          <strong>🔍 Bước 2 · Soát lại &amp; Tự sửa (Không lộ đáp án)</strong>
+          <p style="margin:4px 0 0; font-size:13.5px; color:#92400e;">Các câu tô vàng là câu sai hoặc bỏ trống ở Bước 1 — hãy đọc kỹ lại bài để tự sửa rồi bấm chấm lại!</p>
+        </div>
+      `;
+      if (prog.b2Done && prog.b2Score && prog.b1Score) {
+        const diff = prog.b2Score.correct - prog.b1Score.correct;
+        html += `
+          <div class="score-banner">
+            <div class="score-big">So sánh B1 → B2: ${prog.b1Score.correct}/${prog.b1Score.total} → ${prog.b2Score.correct}/${prog.b2Score.total} ${diff > 0 ? `(+${diff} câu cải thiện!)` : ""}</div>
+            <button class="btn btn-emerald btn-sm" style="width:100%; margin-top:8px;" onclick="selectStep(3)">Sang B3 · Dịch &amp; Nạp từ →</button>
+          </div>
+        `;
+      }
+      html += renderInteractiveQuestions(partKey, test, prog.b2Ans, 2, b1Eval.details, prog.b2Done, b2Eval ? b2Eval.details : null);
+      if (!prog.b2Done) html += `<button class="btn btn-emerald" onclick="submitStep2()">✓ Chấm lại Bước 2 &amp; So sánh điểm</button>`;
+      return html;
+    }
+
+    function renderInteractiveQuestions(partKey, test, ansObj, step, b1Details, isLocked, b2Details) {
+      if (partKey === "part1") {
+        return `<div class="card">` + test.items.map(it => {
+          const val = ansObj[it.id] || "";
+          let cls = "", note = "";
+          if (step === 1 && isLocked && b1Details) { cls = b1Details[it.id] ? "status-ok" : "status-retry"; note = b1Details[it.id] ? "✅ Đúng" : "⚠️ Chưa đúng"; }
+          else if (step === 2 && b1Details) {
+            if (b1Details[it.id]) { cls = "status-ok"; note = "✅ Đã đúng ở B1"; }
+            else if (isLocked && b2Details) { cls = b2Details[it.id] ? "status-ok" : "status-retry"; note = b2Details[it.id] ? "✅ Sửa đúng!" : "⚠️ Xem B3"; }
+            else { cls = "status-retry"; note = "⚠️ Chọn lại"; }
+          }
+          return `
+            <div class="p1-item ${cls}">
+              <div class="flex-between" style="margin-bottom:6px;">
+                <span style="font-size:12px; font-weight:800; color:var(--text-soft);">Câu ${it.num}</span>
+                ${note ? `<span style="font-size:12px; font-weight:700;">${note}</span>` : ""}
+              </div>
+              <div class="p1-sentence">${esc(it.before)}<span class="blank-slot">${val ? esc(val) : "_____"}</span>${esc(it.after)}</div>
+              <div class="opt-row">
+                ${it.options.map(opt => `<button class="opt-pill ${val === opt ? "selected" : ""}" ${isLocked ? "disabled" : ""} onclick="setP1Ans('${test.id}','${it.id}','${jsStr(opt)}')">${esc(opt)}</button>`).join("")}
+              </div>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      if (partKey === "part2") {
+        const arr = ensureP2Order(ansObj, test);
+        const swapIdx = ui.p2SwapIdx[test.id];
+        return `
+          <div class="card">
+            <div class="flex-between" style="margin-bottom:8px;">
+              <strong style="color:var(--primary);">${esc(test.label)} · ${esc(test.topic)}</strong>
+              <span class="muted">Chạm 2 câu để đổi chỗ hoặc dùng ↑ ↓</span>
+            </div>
+            ${test.intro ? `<div class="intro-box"><strong>Câu 0 (Cố định):</strong> ${esc(test.intro)}</div>` : `<div class="muted" style="margin-bottom:8px;">(Đề này không có câu 0 — sắp xếp cả 5 câu 1 → 5)</div>`}
+            ${arr.map((sent, idx) => {
+              let cls = "";
+              if (step === 1 && isLocked && b1Details) cls = b1Details[test.id][idx] ? "status-ok" : "status-retry";
+              else if (step === 2 && b1Details) cls = (isLocked && b2Details ? b2Details[test.id][idx] : b1Details[test.id][idx]) ? "status-ok" : "status-retry";
+              return `
+                <div class="order-item ${cls} ${swapIdx === idx ? "selected-swap" : ""}">
+                  <div class="order-num">${idx + 1}</div>
+                  <div class="order-text" onclick="tapSwapP2('${test.id}', ${idx})">${esc(sent)}</div>
+                  ${!isLocked ? `
+                    <div class="order-controls">
+                      <button class="move-btn" ${idx === 0 ? "disabled" : ""} onclick="moveP2('${test.id}', ${idx}, -1)">↑</button>
+                      <button class="move-btn" ${idx === 4 ? "disabled" : ""} onclick="moveP2('${test.id}', ${idx}, 1)">↓</button>
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      if (partKey === "part3") {
+        const counts = { A: 0, B: 0, C: 0, D: 0 };
+        test.questions.forEach(q => { if (ansObj[q.id]) counts[ansObj[q.id]]++; });
+        const activeP = test.people.find(p => p.id === ui.p3ActivePerson) || test.people[0];
+        const shortLabel = p => p.name.includes("(") ? p.name.split("(")[0].trim() : p.id;
+        return `
+          <div class="sticky-people">
+            <div class="flex-between" style="margin-bottom:6px;">
+              <strong style="font-size:13.5px; color:var(--primary);">Chủ đề: ${esc(test.topic)}</strong>
+              <button class="btn btn-outline btn-sm" onclick="ui.p3ActivePerson = ui.p3ActivePerson==='ALL' ? 'A' : 'ALL'; render();">
+                ${ui.p3ActivePerson === "ALL" ? "Thu gọn 1 người" : "Hiện cả 4 người"}
+              </button>
+            </div>
+            ${ui.p3ActivePerson !== "ALL" ? `
+              <div class="people-tabs">
+                ${test.people.map(p => `
+                  <button class="person-tab ${ui.p3ActivePerson === p.id ? "active" : ""}" onclick="ui.p3ActivePerson='${p.id}'; render();">
+                    ${esc(shortLabel(p))} ${counts[p.id] ? `(${counts[p.id]})` : ""}
+                  </button>
+                `).join("")}
+              </div>
+              <div class="person-box"><strong style="color:var(--primary);">${esc(activeP.name)}:</strong> ${esc(activeP.text)}</div>
+            ` : `
+              <div class="person-box" style="max-height:280px;">
+                ${test.people.map(p => `<p style="margin:0 0 10px;"><strong>${esc(p.name)}:</strong> ${esc(p.text)}</p>`).join("")}
+              </div>
+            `}
+          </div>
+          <div style="margin-top:4px;">
+            ${test.questions.map(q => {
+              const val = ansObj[q.id] || "";
+              let cls = "", note = "";
+              if (step === 1 && isLocked && b1Details) { cls = b1Details[q.id] ? "status-ok" : "status-retry"; note = b1Details[q.id] ? "✅ Đúng" : "⚠️ Chưa đúng"; }
+              else if (step === 2 && b1Details) {
+                if (b1Details[q.id]) { cls = "status-ok"; note = "✅ Đã đúng ở B1"; }
+                else if (isLocked && b2Details) { cls = b2Details[q.id] ? "status-ok" : "status-retry"; note = b2Details[q.id] ? "✅ Sửa đúng!" : "⚠️ Xem B3"; }
+                else { cls = "status-retry"; note = "⚠️ Chọn lại"; }
+              }
+              return `
+                <div class="p3-qcard ${cls}">
+                  <div class="flex-between">
+                    <span style="font-weight:700; font-size:14.5px;">${q.num}. ${esc(q.question)}</span>
+                    ${note ? `<span style="font-size:12px; font-weight:700;">${note}</span>` : ""}
+                  </div>
+                  <div class="abcd-row">
+                    ${test.people.map(p => `
+                      <button class="abcd-btn ${val === p.id ? "selected" : ""}" ${isLocked ? "disabled" : ""} onclick="setP3Ans('${test.id}','${q.id}','${p.id}')">
+                        ${esc(shortLabel(p))}
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      if (partKey === "part4") {
+        const usedMap = {};
+        test.paragraphs.forEach(p => { if (ansObj[p.id]) usedMap[ansObj[p.id]] = p.letter; });
+        return test.paragraphs.map(para => {
+          const val = ansObj[para.id] || "";
+          let cls = "", note = "";
+          if (step === 1 && isLocked && b1Details) { cls = b1Details[para.id] ? "status-ok" : "status-retry"; note = b1Details[para.id] ? "✅ Đúng" : "⚠️ Chưa đúng"; }
+          else if (step === 2 && b1Details) {
+            if (b1Details[para.id]) { cls = "status-ok"; note = "✅ Đã đúng ở B1"; }
+            else if (isLocked && b2Details) { cls = b2Details[para.id] ? "status-ok" : "status-retry"; note = b2Details[para.id] ? "✅ Sửa đúng!" : "⚠️ Xem B3"; }
+            else { cls = "status-retry"; note = "⚠️ Chọn lại"; }
+          }
+          return `
+            <div class="card ${cls ? "p1-item " + cls : ""}">
+              <div class="flex-between" style="margin-bottom:6px;">
+                <strong style="color:var(--primary); font-size:15px;">Đoạn ${para.letter}</strong>
+                ${note ? `<span style="font-size:12px; font-weight:700;">${note}</span>` : ""}
+              </div>
+              <div style="font-size:14.5px; line-height:1.65;">${esc(para.text)}</div>
+              <select class="heading-select" ${isLocked ? "disabled" : ""} onchange="setP4Ans('${test.id}','${para.id}', this.value)">
+                <option value="">-- Chọn tiêu đề cho Đoạn ${para.letter} --</option>
+                ${test.headings.map((h, i) => {
+                  const usedBy = usedMap[h];
+                  const suffix = usedBy && usedBy !== para.letter ? ` (đã chọn ở Đoạn ${usedBy})` : "";
+                  return `<option value="${esc(h)}" ${val === h ? "selected" : ""}>${i + 1}. ${esc(h)}${suffix}</option>`;
+                }).join("")}
+              </select>
+            </div>
+          `;
+        }).join("");
+      }
+      return "";
+    }
+
+    function renderVocabChips(vocabArr, source) {
+      if (!vocabArr || !vocabArr.length) return "";
+      return `
+        <div class="vocab-list">
+          ${vocabArr.map(v => {
+            const saved = isVocabSaved(v.word);
+            return `
+              <div class="vocab-chip">
+                <button onclick="speakEN('${jsStr(v.word)}')" title="Nghe phát âm">🔊</button>
+                <span><strong>${esc(v.word)}</strong>: ${esc(v.meaning)}</span>
+                <button class="vocab-save-btn ${saved ? "saved" : ""}" onclick="toggleSaveVocab('${jsStr(v.word)}','${jsStr(v.meaning)}','${jsStr(source)}')">
+                  ${saved ? "✓ Đã lưu" : "+ Lưu"}
+                </button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function toggleVi(id) { ui.viOpen[id] = !ui.viOpen[id]; render(); }
+    function toggleAllVi() { ui.viAllOpen = !ui.viAllOpen; ui.viOpen = {}; render(); }
+    function isViVisible(id) { return ui.viOpen[id] !== undefined ? ui.viOpen[id] : ui.viAllOpen; }
+
+    function renderStep3(partKey, test) {
+      let html = `
+        <div class="card flex-between" style="background:var(--surface-2);">
+          <div>
+            <strong>📖 B3 · Dịch &amp; Nạp từ (${esc(test.label)})</strong>
+            <div class="muted">Mặc định ẩn bản dịch để bạn tự dịch nhẩm trước, sau đó bấm 👁 để đối chiếu.</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="toggleAllVi()">${ui.viAllOpen ? "🙈 Ẩn tất cả dịch" : "👁 Hiện tất cả dịch"}</button>
+        </div>
+      `;
+      if (partKey === "part1") {
+        html += test.items.map(it => {
+          const m = !!state.masteredItems[it.id], showVi = isViVisible(it.id);
+          return `
+            <div class="card">
+              <div class="flex-between" style="margin-bottom:8px;">
+                <strong style="color:var(--primary);">Câu ${it.num} · Đáp án: <span style="color:var(--emerald);">${esc(it.answer)}</span></strong>
+                <button class="master-btn ${m ? "mastered" : ""}" onclick="toggleMasterItem('${it.id}')">${m ? "★ Đã thuộc" : "☆ Đánh dấu đã thuộc"}</button>
+              </div>
+              <div style="font-size:15.5px;">${esc(it.before)}<span class="kw-mark">${esc(it.answer)}</span>${esc(it.after)} <span class="muted">(${it.options.map(esc).join(" / ")})</span></div>
+              <div class="study-tip">🧠 <strong>Mẹo &amp; Bẫy:</strong> ${esc(it.tip)}</div>
+              <div style="margin-top:8px;">
+                <button class="btn btn-outline btn-sm" onclick="toggleVi('${it.id}')">${showVi ? "🙈 Ẩn bản dịch" : "👁 Hiện bản dịch tiếng Việt"}</button>
+                ${showVi ? `<div class="study-vi">🇻🇳 ${esc(it.viSummary)}</div>` : ""}
+              </div>
+              ${renderVocabChips(it.vocab, `Part 1 · ${test.label}`)}
+            </div>
+          `;
+        }).join("");
+      } else if (partKey === "part2") {
+        const m = !!state.masteredItems[test.id], showVi = isViVisible(test.id);
+        html += `
+          <div class="card">
+            <div class="flex-between" style="margin-bottom:8px;">
+              <strong style="color:var(--primary);">${esc(test.label)} · ${esc(test.topic)}</strong>
+              <button class="master-btn ${m ? "mastered" : ""}" onclick="toggleMasterItem('${test.id}')">${m ? "★ Đã thuộc" : "☆ Đánh dấu đã thuộc"}</button>
+            </div>
+            ${test.intro ? `<div class="intro-box"><strong>0.</strong> ${esc(test.intro)}</div>` : ""}
+            ${test.correctOrder.map((s, i) => `
+              <div style="padding:7px 10px; border-radius:9px; background:var(--emerald-soft); border:1px solid var(--emerald-border); margin-bottom:6px; font-size:14.5px;">
+                <strong>${i + 1}.</strong> ${highlightKeywords(s, [test.clues[i]], true)}
+              </div>
+            `).join("")}
+            <div class="study-tip">🧠 <strong>Logic móc nối:</strong>\n${esc(test.tip)}</div>
+            <div style="margin-top:8px;">
+              <button class="btn btn-outline btn-sm" onclick="toggleVi('${test.id}')">${showVi ? "🙈 Ẩn bản dịch" : "👁 Hiện bản dịch tiếng Việt"}</button>
+              ${showVi ? `<div class="study-vi">🇻🇳 ${esc(test.viSummary)}</div>` : ""}
+            </div>
+            ${renderVocabChips(test.vocab, `Part 2 · ${test.label}`)}
+          </div>
+        `;
+      } else if (partKey === "part3") {
+        html += `<div class="card"><strong style="color:var(--primary);">4 Đoạn văn nhân vật (${esc(test.topic)})</strong>` + test.people.map(p => {
+          const vid = `${test.id}_p_${p.id}`, showVi = isViVisible(vid);
+          return `
+            <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+              <div style="font-weight:800; color:var(--primary); margin-bottom:4px;">${esc(p.name)}</div>
+              <div style="font-size:14.5px; line-height:1.6;">${highlightKeywords(p.text, p.keywords, true)}</div>
+              <div style="margin-top:7px;">
+                <button class="btn btn-outline btn-sm" onclick="toggleVi('${vid}')">${showVi ? "🙈 Ẩn bản dịch" : "👁 Hiện bản dịch"}</button>
+                ${showVi ? `<div class="study-vi">🇻🇳 ${esc(p.viSummary)}</div>` : ""}
+              </div>
+              ${renderVocabChips(p.vocab, `Part 3 · ${test.label}`)}
+            </div>
+          `;
+        }).join("") + `</div>`;
+        html += test.questions.map(q => {
+          const m = !!state.masteredItems[q.id], showVi = isViVisible(q.id);
+          const ansPerson = test.people.find(p => p.id === q.answer);
+          return `
+            <div class="card">
+              <div class="flex-between" style="margin-bottom:6px;">
+                <strong>${q.num}. ${esc(q.question)} → <span style="color:var(--emerald);">${esc(ansPerson ? ansPerson.name : q.answer)}</span></strong>
+                <button class="master-btn ${m ? "mastered" : ""}" onclick="toggleMasterItem('${q.id}')">${m ? "★ Đã thuộc" : "☆ Đã thuộc"}</button>
+              </div>
+              <div class="study-tip">🧠 <strong>Mẹo &amp; Dẫn chứng:</strong> ${esc(q.tip)}</div>
+              <div style="margin-top:7px;">
+                <button class="btn btn-outline btn-sm" onclick="toggleVi('${q.id}')">${showVi ? "🙈 Ẩn dịch" : "👁 Hiện dịch câu hỏi"}</button>
+                ${showVi ? `<div class="study-vi">🇻🇳 ${esc(q.viSummary)}</div>` : ""}
+              </div>
+              ${renderVocabChips(q.vocab, `Part 3 · ${test.label}`)}
+            </div>
+          `;
+        }).join("");
+      } else if (partKey === "part4") {
+        html += test.paragraphs.map(para => {
+          const m = !!state.masteredItems[para.id], showVi = isViVisible(para.id);
+          return `
+            <div class="card">
+              <div class="flex-between" style="margin-bottom:6px;">
+                <strong style="color:var(--primary);">Đoạn ${para.letter} → <span style="color:var(--emerald);">${esc(para.answer)}</span></strong>
+                <button class="master-btn ${m ? "mastered" : ""}" onclick="toggleMasterItem('${para.id}')">${m ? "★ Đã thuộc" : "☆ Đã thuộc"}</button>
+              </div>
+              <div style="font-size:14.5px; line-height:1.65;">${highlightKeywords(para.text, para.keywords, true)}</div>
+              <div class="study-tip">🧠 <strong>Mẹo paraphrase &amp; Bẫy:</strong> ${esc(para.tip)}</div>
+              <div style="margin-top:8px;">
+                <button class="btn btn-outline btn-sm" onclick="toggleVi('${para.id}')">${showVi ? "🙈 Ẩn bản dịch" : "👁 Hiện bản dịch tiếng Việt"}</button>
+                ${showVi ? `<div class="study-vi">🇻🇳 ${esc(para.viSummary)}</div>` : ""}
+              </div>
+              ${renderVocabChips(para.vocab, `Part 4 · ${test.label}`)}
+            </div>
+          `;
+        }).join("");
+      }
+      return html;
+    }
+
+    function renderStep4(partKey, test) {
+      let html = `
+        <div class="card" style="background:var(--primary-soft); border-color:var(--primary-border);">
+          <strong style="color:var(--primary);">⚡ Bước 4 · Ôn phản xạ đọc nhanh (Speed-Scanning)</strong>
+          <p style="margin:4px 0 10px; font-size:13.5px; color:var(--text-muted);">Tắt đáp án, chỉ lướt từ khóa vàng để bật ra đáp án trong 3 giây!</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="filter-pill ${ui.b4ShowKw ? "active" : ""}" onclick="ui.b4ShowKw=!ui.b4ShowKw; render();">${ui.b4ShowKw ? "✓" : ""} 🎯 Từ khóa</button>
+            <button class="filter-pill ${ui.b4ShowAns ? "active" : ""}" onclick="ui.b4ShowAns=!ui.b4ShowAns; render();">${ui.b4ShowAns ? "✓" : ""} ✅ Hiện đáp án</button>
+            <button class="filter-pill ${ui.b4ShowVi ? "active" : ""}" onclick="ui.b4ShowVi=!ui.b4ShowVi; render();">${ui.b4ShowVi ? "✓" : ""} 🇻🇳 Nghĩa Việt</button>
+          </div>
+        </div>
+      `;
+      if (partKey === "part1") {
+        html += test.items.map(it => `
+          <div class="card">
+            <div style="font-size:15.5px;"><strong>${it.num}.</strong> ${esc(it.before)}<span class="blank-slot" style="${ui.b4ShowAns ? "background:var(--emerald-soft);color:var(--emerald);border-color:var(--emerald);" : ""}">${ui.b4ShowAns ? esc(it.answer) : "???"}</span>${esc(it.after)}</div>
+            <div class="muted" style="margin-top:6px;">Lựa chọn: ${it.options.map(esc).join(" · ")}</div>
+            ${ui.b4ShowVi ? `<div class="study-vi">🇻🇳 ${esc(it.viSummary)}</div>` : ""}
+          </div>
+        `).join("");
+      } else if (partKey === "part2") {
+        html += `
+          <div class="card">
+            <strong style="color:var(--primary);">${esc(test.label)} · ${esc(test.topic)}</strong>
+            ${test.intro ? `<div class="intro-box" style="margin-top:8px;"><strong>0.</strong> ${esc(test.intro)}</div>` : ""}
+            ${test.correctOrder.map((s, i) => `
+              <div style="padding:8px 10px; border-radius:9px; border:1px solid var(--border); margin-top:6px; font-size:14.5px;">
+                <strong>${ui.b4ShowAns ? (i + 1) + "." : "•"}</strong> ${highlightKeywords(s, [test.clues[i]], ui.b4ShowKw)}
+              </div>
+            `).join("")}
+            ${ui.b4ShowVi ? `<div class="study-vi">🇻🇳 ${esc(test.viSummary)}</div>` : ""}
+          </div>
+        `;
+      } else if (partKey === "part3") {
+        html += test.questions.map(q => {
+          const ansP = test.people.find(p => p.id === q.answer);
+          return `
+            <div class="card">
+              <div class="flex-between">
+                <strong>${q.num}. ${esc(q.question)}</strong>
+                <span class="badge-count" style="background:${ui.b4ShowAns ? "var(--emerald)" : "#94a3b8"}; font-size:12.5px; padding:3px 10px;">${ui.b4ShowAns ? esc(ansP ? ansP.name : q.answer) : "?"}</span>
+              </div>
+              ${ui.b4ShowKw ? `<div style="margin-top:6px; font-size:13.5px;">🎯 Dẫn chứng: <span class="kw-mark">${esc(q.evidence)}</span></div>` : ""}
+              ${ui.b4ShowVi ? `<div class="study-vi">🇻🇳 ${esc(q.viSummary)}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+      } else if (partKey === "part4") {
+        html += test.paragraphs.map(para => `
+          <div class="card">
+            <div class="flex-between" style="margin-bottom:6px;">
+              <strong style="color:var(--primary);">Đoạn ${para.letter}</strong>
+              <span style="font-size:13px; font-weight:800; color:${ui.b4ShowAns ? "var(--emerald)" : "var(--text-soft)"};">${ui.b4ShowAns ? "✅ " + esc(para.answer) : "🔒 Nhẩm tiêu đề..."}</span>
+            </div>
+            <div style="font-size:14.5px; line-height:1.6;">${highlightKeywords(para.text, para.keywords, ui.b4ShowKw)}</div>
+            ${ui.b4ShowVi ? `<div class="study-vi">🇻🇳 ${esc(para.viSummary)}</div>` : ""}
+          </div>
+        `).join("");
+      }
+      return html;
+    }
+
+    // DRILL MODE
+    function renderDrillMode(partKey) {
+      const n = getPartTests(partKey).length;
+      let html = `
+        <div class="sub-tabs">
+          <button class="sub-tab ${state.drillSub === "tips" ? "active" : ""}" onclick="state.drillSub='tips'; saveState(); render();">🧠 Thẻ Mẹo &amp; Bẫy</button>
+          <button class="sub-tab ${state.drillSub === "flashcard" ? "active" : ""}" onclick="state.drillSub='flashcard'; ui.fcIndex=0; ui.fcFlipped=false; saveState(); render();">🃏 Flashcard Từ vựng</button>
+          <button class="sub-tab ${state.drillSub === "mix" ? "active" : ""}" onclick="state.drillSub='mix'; startMixQuiz('${partKey}'); saveState(); render();">🎲 Thi trộn ${n} Đề</button>
+        </div>
+      `;
+      if (state.drillSub === "tips") html += renderDrillTips(partKey);
+      else if (state.drillSub === "flashcard") html += renderDrillFlashcards(partKey);
+      else html += renderMixQuiz(partKey);
+      return html;
+    }
+
+    function renderDrillTips(partKey) {
+      const list = getPartTests(partKey);
+      const cards = [];
+      list.forEach(t => {
+        if (state.drillTestFilter !== "all" && t.id !== state.drillTestFilter) return;
+        if (partKey === "part1") {
+          t.items.forEach(it => cards.push({ id: it.id, tag: `${t.label} · Câu ${it.num}`, title: `${it.before}[${it.answer}]${it.after}`, tip: it.tip, vocab: it.vocab, source: `Part 1 · ${t.label}` }));
+        } else if (partKey === "part2") {
+          cards.push({ id: t.id, tag: `${t.label} · ${t.topic}`, title: t.correctOrder.map((s, i) => `${i + 1}. ${s}`).join("\n"), tip: t.tip, vocab: t.vocab, source: `Part 2 · ${t.label}` });
+        } else if (partKey === "part3") {
+          t.questions.forEach(q => {
+            const p = t.people.find(x => x.id === q.answer);
+            cards.push({ id: q.id, tag: `${t.label} · Câu ${q.num} (${t.topic})`, title: `${q.question} → ${p ? p.name : q.answer}`, tip: q.tip, vocab: q.vocab, source: `Part 3 · ${t.label}` });
+          });
+        } else if (partKey === "part4") {
+          t.paragraphs.forEach(p => cards.push({ id: p.id, tag: `${t.label} · Đoạn ${p.letter} (${t.topic})`, title: `Đoạn ${p.letter} → ${p.answer}`, tip: p.tip, vocab: p.vocab, source: `Part 4 · ${t.label}` }));
+        }
+      });
+
+      const filtered = cards.filter(c => state.drillFilter === "mastered" ? !!state.masteredItems[c.id] : state.drillFilter === "unmastered" ? !state.masteredItems[c.id] : true);
+      return `
+        <div class="filter-row">
+          ${[["all","Tất cả"],["unmastered","Chưa thuộc"],["mastered","Đã thuộc"]].map(([k, lbl]) => `
+            <button class="filter-pill ${state.drillFilter === k ? "active" : ""}" onclick="state.drillFilter='${k}'; saveState(); render();">${lbl}</button>
+          `).join("")}
+        </div>
+        <div class="filter-row">
+          <button class="filter-pill ${state.drillTestFilter === "all" ? "active" : ""}" onclick="state.drillTestFilter='all'; saveState(); render();">Cả ${list.length} đề</button>
+          ${list.map(t => `<button class="filter-pill ${state.drillTestFilter === t.id ? "active" : ""}" onclick="state.drillTestFilter='${t.id}'; saveState(); render();">${esc(t.label)}</button>`).join("")}
+        </div>
+        <div class="muted" style="margin-bottom:8px;">Hiển thị ${filtered.length}/${cards.length} thẻ</div>
+        ${filtered.length === 0 ? `<div class="card" style="text-align:center;">🎉 Không có thẻ nào trong bộ lọc này!</div>` : filtered.map(c => {
+          const m = !!state.masteredItems[c.id];
+          return `
+            <div class="card">
+              <div class="flex-between" style="margin-bottom:6px;">
+                <span style="font-size:12px; font-weight:800; color:var(--primary);">${esc(c.tag)}</span>
+                <button class="master-btn ${m ? "mastered" : ""}" onclick="toggleMasterItem('${c.id}')">${m ? "★ Đã thuộc" : "☆ Đánh dấu đã thuộc"}</button>
+              </div>
+              <div style="font-weight:700; font-size:14.5px; white-space:pre-line;">${esc(c.title)}</div>
+              <div class="study-tip">🧠 ${esc(c.tip)}</div>
+              ${renderVocabChips(c.vocab, c.source)}
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderDrillFlashcards(partKey) {
+      const bank = getPartVocabBank(partKey);
+      const deck = bank.filter(v => ui.fcFilter === "unmastered" ? !state.masteredPartVocab[v.key] : ui.fcFilter === "saved" ? isVocabSaved(v.word) : true);
+      if (ui.fcIndex >= deck.length) ui.fcIndex = 0;
+      const card = deck[ui.fcIndex];
+      return `
+        <div class="filter-row">
+          ${[["unmastered","Chưa thuộc"],["all","Tất cả (" + bank.length + ")"],["saved","Đã lưu"]].map(([k, lbl]) => `
+            <button class="filter-pill ${ui.fcFilter === k ? "active" : ""}" onclick="ui.fcFilter='${k}'; ui.fcIndex=0; ui.fcFlipped=false; render();">${lbl}</button>
+          `).join("")}
+        </div>
+        ${!card ? `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:28px;">🎉</div><strong>Bạn đã thuộc hết bộ Flashcard trong bộ lọc này!</strong></div>` : `
+          <div class="muted" style="text-align:center; margin-bottom:8px;">Thẻ ${ui.fcIndex + 1} / ${deck.length} · ${esc(card.source)}</div>
+          <div class="fc-box" onclick="ui.fcFlipped=!ui.fcFlipped; render();">
+            ${!ui.fcFlipped ? `<div class="fc-word">${esc(card.word)}</div><div class="fc-hint">👆 Chạm để lật xem nghĩa tiếng Việt</div>` : `<div style="font-size:16px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">${esc(card.word)}</div><div class="fc-meaning">${esc(card.meaning)}</div><div class="fc-hint">👆 Chạm để lật lại</div>`}
+          </div>
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="speakEN('${jsStr(card.word)}')">🔊 Nghe đọc</button>
+            <button class="btn btn-soft btn-sm" style="flex:1;" onclick="toggleSaveVocab('${jsStr(card.word)}','${jsStr(card.meaning)}','${jsStr(card.source)}')">${isVocabSaved(card.word) ? "✓ Đã lưu Sổ" : "+ Lưu vào Sổ"}</button>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button class="btn btn-outline" style="flex:1;" onclick="delete state.masteredPartVocab['${jsStr(card.key)}']; ui.fcFlipped=false; ui.fcIndex=(ui.fcIndex+1)%${deck.length}; saveState(); render();">🔁 Chưa thuộc</button>
+            <button class="btn btn-emerald" style="flex:1;" onclick="state.masteredPartVocab['${jsStr(card.key)}']=true; ui.fcFlipped=false; ui.fcIndex=(ui.fcIndex+1)%Math.max(1,${deck.length}); saveState(); render();">✓ Đã thuộc</button>
+          </div>
+        `}
+      `;
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+
+    function startMixQuiz(partKey) {
+      ui.mixPart = partKey; ui.mixAnswers = {}; ui.mixSubmitted = false; ui.mixShowText = {};
+      const pool = [];
+      if (partKey === "part1") DATA.part1.forEach(t => t.items.forEach(it => pool.push({ type: "p1", testLabel: t.label, item: it })));
+      else if (partKey === "part2") DATA.part2.forEach(t => pool.push({ type: "p2", testLabel: t.label, task: t }));
+      else if (partKey === "part3") DATA.part3.forEach(t => t.questions.forEach(q => pool.push({ type: "p3", testLabel: t.label, topic: t.topic, people: t.people, q })));
+      else if (partKey === "part4") DATA.part4.forEach(t => t.paragraphs.forEach(p => {
+        const opts = shuffle([p.answer, ...shuffle(t.headings.filter(h => h !== p.answer)).slice(0, 3)]);
+        pool.push({ type: "p4", testLabel: t.label, topic: t.topic, para: p, opts });
+      }));
+      const take = partKey === "part2" ? 2 : Math.min(10, pool.length);
+      ui.mixItems = shuffle(pool).slice(0, take);
+      if (partKey === "part2") ui.mixItems.forEach((m, idx) => { ui.mixAnswers["m_" + idx] = shuffle(m.task.correctOrder); });
+    }
+
+    function renderMixQuiz(partKey) {
+      if (!ui.mixItems || ui.mixPart !== partKey) startMixQuiz(partKey);
+      let correctCount = 0, totalCount = ui.mixItems.length;
+      if (ui.mixSubmitted) {
+        if (partKey === "part2") {
+          totalCount = ui.mixItems.length * 5;
+          ui.mixItems.forEach((m, idx) => (ui.mixAnswers["m_" + idx] || []).forEach((s, i) => { if (s === m.task.correctOrder[i]) correctCount++; }));
+        } else {
+          ui.mixItems.forEach((m, idx) => {
+            const ans = ui.mixAnswers["m_" + idx];
+            const right = m.type === "p1" ? m.item.answer : m.type === "p3" ? m.q.answer : m.para.answer;
+            if (ans === right) correctCount++;
+          });
+        }
+      }
+      let html = `
+        <div class="card flex-between" style="background:var(--surface-2);">
+          <div><strong>🎲 Thi trộn ngẫu nhiên từ tất cả ${getPartTests(partKey).length} Đề</strong><div class="muted">Chống học vẹt vị trí đề.</div></div>
+          <button class="btn btn-outline btn-sm" onclick="startMixQuiz('${partKey}'); render();">🔀 Tạo bộ mới</button>
+        </div>
+      `;
+      if (ui.mixSubmitted) html += `<div class="score-banner ${correctCount < totalCount ? "warn" : ""}"><div class="score-big">Kết quả Thi trộn: ${correctCount}/${totalCount} (${Math.round(correctCount / totalCount * 100)}%)</div></div>`;
+      html += ui.mixItems.map((m, idx) => {
+        const key = "m_" + idx;
+        if (m.type === "p1") {
+          const val = ui.mixAnswers[key] || "", ok = ui.mixSubmitted && val === m.item.answer;
+          return `
+            <div class="card ${ui.mixSubmitted ? (ok ? "p1-item status-ok" : "p1-item status-bad") : ""}">
+              <div class="muted" style="margin-bottom:4px;">Câu ${idx + 1} · ${esc(m.testLabel)}</div>
+              <div class="p1-sentence">${esc(m.item.before)}<span class="blank-slot">${val ? esc(val) : "_____"}</span>${esc(m.item.after)}</div>
+              <div class="opt-row">
+                ${m.item.options.map(opt => {
+                  let cls = val === opt ? "selected" : "";
+                  if (ui.mixSubmitted && opt === m.item.answer) cls = "correct-ans";
+                  else if (ui.mixSubmitted && val === opt && opt !== m.item.answer) cls = "wrong-ans";
+                  return `<button class="opt-pill ${cls}" ${ui.mixSubmitted ? "disabled" : ""} onclick="ui.mixAnswers['${key}']='${jsStr(opt)}'; render();">${esc(opt)}</button>`;
+                }).join("")}
+              </div>
+              ${ui.mixSubmitted ? `<div class="study-tip">🧠 ${esc(m.item.tip)}</div>` : ""}
+            </div>
+          `;
+        }
+        if (m.type === "p2") {
+          const arr = ui.mixAnswers[key];
+          return `
+            <div class="card">
+              <strong style="color:var(--primary);">Bài ${idx + 1} · ${esc(m.testLabel)} (${esc(m.task.topic)})</strong>
+              ${m.task.intro ? `<div class="intro-box" style="margin-top:8px;"><strong>0.</strong> ${esc(m.task.intro)}</div>` : ""}
+              ${arr.map((s, i) => `
+                <div class="order-item ${ui.mixSubmitted ? (s === m.task.correctOrder[i] ? "status-ok" : "status-retry") : ""}">
+                  <div class="order-num">${i + 1}</div>
+                  <div class="order-text">${esc(s)}</div>
+                  ${!ui.mixSubmitted ? `<div class="order-controls"><button class="move-btn" ${i === 0 ? "disabled" : ""} onclick="const a=ui.mixAnswers['${key}']; [a[${i}],a[${i-1}]]=[a[${i-1}],a[${i}]]; render();">↑</button><button class="move-btn" ${i === 4 ? "disabled" : ""} onclick="const a=ui.mixAnswers['${key}']; [a[${i}],a[${i+1}]]=[a[${i+1}],a[${i}]]; render();">↓</button></div>` : ""}
+                </div>
+              `).join("")}
+              ${ui.mixSubmitted ? `<div class="study-tip">🧠 ${esc(m.task.tip)}</div>` : ""}
+            </div>
+          `;
+        }
+        if (m.type === "p3") {
+          const val = ui.mixAnswers[key] || "", ok = ui.mixSubmitted && val === m.q.answer, openTxt = !!ui.mixShowText[key];
+          const shortLbl = p => p.name.includes("(") ? p.name.split("(")[0].trim() : p.id;
+          return `
+            <div class="card ${ui.mixSubmitted ? (ok ? "p1-item status-ok" : "p1-item status-bad") : ""}">
+              <div class="flex-between" style="margin-bottom:6px;">
+                <span class="muted">Câu ${idx + 1} · ${esc(m.testLabel)} (${esc(m.topic)})</span>
+                <button class="btn btn-outline btn-sm" onclick="ui.mixShowText['${key}']=!ui.mixShowText['${key}']; render();">${openTxt ? "Ẩn đoạn văn" : "👁 Xem 4 người"}</button>
+              </div>
+              <div style="font-weight:700; margin-bottom:8px;">${esc(m.q.question)}</div>
+              ${openTxt ? `<div class="person-box" style="margin-bottom:8px;">${m.people.map(p => `<p style="margin:0 0 8px;"><strong>${esc(p.name)}:</strong> ${esc(p.text)}</p>`).join("")}</div>` : ""}
+              <div class="abcd-row">
+                ${m.people.map(p => {
+                  let cls = val === p.id ? "selected" : "";
+                  if (ui.mixSubmitted && p.id === m.q.answer) cls = "correct-ans";
+                  else if (ui.mixSubmitted && val === p.id && p.id !== m.q.answer) cls = "wrong-ans";
+                  return `<button class="abcd-btn ${cls}" ${ui.mixSubmitted ? "disabled" : ""} onclick="ui.mixAnswers['${key}']='${p.id}'; render();">${esc(shortLbl(p))}</button>`;
+                }).join("")}
+              </div>
+              ${ui.mixSubmitted ? `<div class="study-tip">🧠 ${esc(m.q.tip)}</div>` : ""}
+            </div>
+          `;
+        }
+        if (m.type === "p4") {
+          const val = ui.mixAnswers[key] || "", ok = ui.mixSubmitted && val === m.para.answer;
+          return `
+            <div class="card ${ui.mixSubmitted ? (ok ? "p1-item status-ok" : "p1-item status-bad") : ""}">
+              <div class="muted" style="margin-bottom:4px;">Câu ${idx + 1} · ${esc(m.testLabel)} (${esc(m.topic)})</div>
+              <div style="font-size:14.5px; line-height:1.6; margin-bottom:10px;">${esc(m.para.text)}</div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                ${m.opts.map(opt => {
+                  let cls = val === opt ? "selected" : "";
+                  if (ui.mixSubmitted && opt === m.para.answer) cls = "correct-ans";
+                  else if (ui.mixSubmitted && val === opt && opt !== m.para.answer) cls = "wrong-ans";
+                  return `<button class="opt-pill ${cls}" style="text-align:left; padding:10px 12px;" ${ui.mixSubmitted ? "disabled" : ""} onclick="ui.mixAnswers['${key}']='${jsStr(opt)}'; render();">${esc(opt)}</button>`;
+                }).join("")}
+              </div>
+              ${ui.mixSubmitted ? `<div class="study-tip">🧠 ${esc(m.para.tip)}</div>` : ""}
+            </div>
+          `;
+        }
+        return "";
+      }).join("");
+      if (!ui.mixSubmitted) html += `<button class="btn btn-primary" onclick="ui.mixSubmitted=true; render(); window.scrollTo({top:0,behavior:'smooth'});">✓ Nộp bài Thi trộn</button>`;
+      return html;
+    }
+
+    // VOCAB HUB
+    function addCustomVocab() {
+      const word = (document.getElementById("newVocabWord").value || "").trim();
+      const meaning = (document.getElementById("newVocabMeaning").value || "").trim();
+      if (!word || !meaning) { showToast("Vui lòng nhập cả từ tiếng Anh và nghĩa tiếng Việt!"); return; }
+      state.savedVocab.unshift({ id: "v_" + Date.now(), word, meaning, source: "Tự thêm", mastered: false });
+      saveState(); showToast(`Đã thêm "${word}" vào Sổ Từ Vựng!`); render();
+    }
+    function copyVocabList() {
+      if (!state.savedVocab.length) { showToast("Sổ từ vựng đang trống."); return; }
+      navigator.clipboard.writeText(state.savedVocab.map((v, i) => `${i + 1}. ${v.word} — ${v.meaning}`).join("\n"))
+        .then(() => showToast("Đã copy danh sách từ vựng!")).catch(() => showToast("Không thể copy tự động."));
+    }
+    function startVocabQuiz() {
+      if (!state.savedVocab.length) { ui.vQuiz = null; return; }
+      const allBank = getPartVocabBank("all");
+      const questions = shuffle(state.savedVocab).slice(0, Math.min(10, state.savedVocab.length)).map(target => {
+        const distractors = [], used = new Set([target.meaning.toLowerCase()]);
+        shuffle([...state.savedVocab, ...allBank]).forEach(cand => {
+          if (distractors.length >= 3) return;
+          const m = (cand.meaning || "").trim();
+          if (m && !used.has(m.toLowerCase())) { used.add(m.toLowerCase()); distractors.push(m); }
+        });
+        return { word: target.word, answer: target.meaning, options: shuffle([target.meaning, ...distractors]), picked: null };
+      });
+      ui.vQuiz = { questions, index: 0, score: 0, done: false };
+    }
+    function pickVocabQuizOpt(opt) {
+      const q = ui.vQuiz.questions[ui.vQuiz.index];
+      if (q.picked !== null) return;
+      q.picked = opt; if (opt === q.answer) ui.vQuiz.score++; render();
+    }
+    function nextVocabQuiz() {
+      if (ui.vQuiz.index + 1 >= ui.vQuiz.questions.length) ui.vQuiz.done = true; else ui.vQuiz.index++;
+      render();
+    }
+    function renderVocabHub() {
+      const total = state.savedVocab.length, masteredCount = state.savedVocab.filter(v => v.mastered).length;
+      let html = `
+        <div class="progress-card">
+          <div class="progress-head"><span class="progress-title">📚 Sổ Từ Vựng &amp; Ôn Tập</span><span class="progress-stats">${total} từ đã lưu · Đã thuộc ${masteredCount}/${total}</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${total ? Math.round(masteredCount / total * 100) : 0}%"></div></div>
+        </div>
+        <div class="card">
+          <div class="flex-between" style="margin-bottom:8px;"><strong>➕ Thêm từ vựng mới</strong><button class="btn btn-outline btn-sm" onclick="copyVocabList()">📋 Copy danh sách</button></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <input id="newVocabWord" class="input-field" style="margin:0;" placeholder="Từ tiếng Anh" />
+            <input id="newVocabMeaning" class="input-field" style="margin:0;" placeholder="Nghĩa tiếng Việt" />
+          </div>
+          <button class="btn btn-primary btn-sm" style="width:100%; margin-top:8px;" onclick="addCustomVocab()">+ Lưu vào Sổ Từ Vựng</button>
+        </div>
+        <div class="sub-tabs">
+          <button class="sub-tab ${state.vocabSub === "list" ? "active" : ""}" onclick="state.vocabSub='list'; saveState(); render();">📋 Tổng hợp</button>
+          <button class="sub-tab ${state.vocabSub === "flashcard" ? "active" : ""}" onclick="state.vocabSub='flashcard'; ui.vFcIndex=0; ui.vFcFlipped=false; saveState(); render();">🃏 Flashcard</button>
+          <button class="sub-tab ${state.vocabSub === "quiz" ? "active" : ""}" onclick="state.vocabSub='quiz'; startVocabQuiz(); saveState(); render();">⚡ Trắc nghiệm 4 đáp án</button>
+        </div>
+      `;
+      if (!total) return html + `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:30px;">📝</div><strong>Sổ từ vựng đang trống</strong><p class="muted">Vào Bước 3 hoặc Flashcard ở bất kỳ Part nào để bấm <strong>+ Lưu</strong> nhé!</p></div>`;
+      if (state.vocabSub === "list") {
+        const q = (state.vocabSearch || "").toLowerCase();
+        const list = state.savedVocab.filter(v => (state.vocabFilter === "review" ? !v.mastered : state.vocabFilter === "mastered" ? v.mastered : true) && (!q || v.word.toLowerCase().includes(q) || v.meaning.toLowerCase().includes(q)));
+        html += `
+          <input class="input-field" placeholder="🔍 Tìm kiếm từ tiếng Anh hoặc nghĩa tiếng Việt..." value="${esc(state.vocabSearch)}" oninput="state.vocabSearch=this.value; render();" />
+          <div class="filter-row">
+            ${[["all","Tất cả (" + total + ")"],["review","Cần ôn (" + (total - masteredCount) + ")"],["mastered","Đã thuộc (" + masteredCount + ")"]].map(([k, lbl]) => `<button class="filter-pill ${state.vocabFilter === k ? "active" : ""}" onclick="state.vocabFilter='${k}'; saveState(); render();">${lbl}</button>`).join("")}
+          </div>
+          ${list.map(v => `
+            <div class="card flex-between" style="padding:12px;">
+              <div style="flex:1;">
+                <div style="display:flex; align-items:center; gap:6px;"><button onclick="speakEN('${jsStr(v.word)}')" style="font-size:17px;">🔊</button><strong style="font-size:15.5px; color:var(--primary);">${esc(v.word)}</strong></div>
+                <div style="font-size:14px; margin-top:2px;">${esc(v.meaning)}</div>
+                <div class="muted" style="font-size:11.5px;">${esc(v.source)}</div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button class="master-btn ${v.mastered ? "mastered" : ""}" onclick="const it=state.savedVocab.find(x=>x.id==='${v.id}'); if(it){it.mastered=!it.mastered; saveState(); render();}">${v.mastered ? "✓ Thuộc" : "☆ Ôn"}</button>
+                <button class="icon-btn" style="padding:5px 8px; color:var(--rose);" onclick="state.savedVocab=state.savedVocab.filter(x=>x.id!=='${v.id}'); saveState(); render();">🗑</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      } else if (state.vocabSub === "flashcard") {
+        const deck = state.savedVocab;
+        if (ui.vFcIndex >= deck.length) ui.vFcIndex = 0;
+        const card = deck[ui.vFcIndex];
+        html += `
+          <div class="muted" style="text-align:center; margin-bottom:8px;">Thẻ ${ui.vFcIndex + 1} / ${deck.length}</div>
+          <div class="fc-box" onclick="ui.vFcFlipped=!ui.vFcFlipped; render();">
+            ${!ui.vFcFlipped ? `<div class="fc-word">${esc(card.word)}</div><div class="fc-hint">👆 Chạm để lật xem nghĩa tiếng Việt</div>` : `<div style="font-size:16px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">${esc(card.word)}</div><div class="fc-meaning">${esc(card.meaning)}</div><div class="fc-hint">${esc(card.source)}</div>`}
+          </div>
+          <div style="margin-top:10px; text-align:center;"><button class="btn btn-outline btn-sm" onclick="speakEN('${jsStr(card.word)}')">🔊 Nghe phát âm (en-GB)</button></div>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <button class="btn btn-outline" style="flex:1;" onclick="const it=state.savedVocab.find(x=>x.id==='${card.id}'); if(it) it.mastered=false; ui.vFcFlipped=false; ui.vFcIndex=(ui.vFcIndex+1)%${deck.length}; saveState(); render();">🔁 Chưa thuộc</button>
+            <button class="btn btn-emerald" style="flex:1;" onclick="const it=state.savedVocab.find(x=>x.id==='${card.id}'); if(it) it.mastered=true; ui.vFcFlipped=false; ui.vFcIndex=(ui.vFcIndex+1)%${deck.length}; saveState(); render();">✓ Đã thuộc</button>
+          </div>
+        `;
+      } else if (state.vocabSub === "quiz") {
+        if (!ui.vQuiz) startVocabQuiz();
+        const vq = ui.vQuiz;
+        if (vq.done) {
+          html += `<div class="card" style="text-align:center; padding:26px;"><div style="font-size:32px;">🏆</div><h3 style="margin:8px 0;">Hoàn thành: ${vq.score}/${vq.questions.length} câu đúng!</h3><button class="btn btn-primary" style="margin-top:10px;" onclick="startVocabQuiz(); render();">⚡ Làm lượt mới</button></div>`;
+        } else {
+          const cur = vq.questions[vq.index];
+          html += `
+            <div class="card">
+              <div class="flex-between" style="margin-bottom:10px;"><span class="muted">Câu ${vq.index + 1} / ${vq.questions.length}</span><span class="muted">Điểm: <strong>${vq.score}</strong></span></div>
+              <div style="text-align:center; padding:12px 0;"><div class="fc-word">${esc(cur.word)}</div><button class="btn btn-outline btn-sm" onclick="speakEN('${jsStr(cur.word)}')">🔊 Nghe phát âm</button></div>
+              <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+                ${cur.options.map((opt, idx) => {
+                  const lbl = ["A","B","C","D"][idx];
+                  let cls = "";
+                  if (cur.picked !== null) { if (opt === cur.answer) cls = "correct-ans"; else if (opt === cur.picked) cls = "wrong-ans"; }
+                  return `<button class="opt-pill ${cls}" style="text-align:left; padding:11px 14px;" ${cur.picked !== null ? "disabled" : ""} onclick="pickVocabQuizOpt('${jsStr(opt)}')"><strong>${lbl}.</strong> ${esc(opt)}</button>`;
+                }).join("")}
+              </div>
+              ${cur.picked !== null ? `<button class="btn btn-primary" style="margin-top:12px;" onclick="nextVocabQuiz()">${vq.index + 1 >= vq.questions.length ? "Xem kết quả →" : "Câu tiếp theo →"}</button>` : ""}
+            </div>
+          `;
+        }
+      }
+      return html;
+    }
+
+    // BACKUP / RESTORE
+    function openBackupModal() { document.getElementById("backupModal").classList.add("open"); }
+    function closeBackupModal() { document.getElementById("backupModal").classList.remove("open"); }
+    function encodeBackup() { return btoa(unescape(encodeURIComponent(JSON.stringify(state)))); }
+    function decodeBackup(str) { const s = str.trim(); return s.startsWith("{") ? JSON.parse(s) : JSON.parse(decodeURIComponent(escape(atob(s)))); }
+    function copyBackupCode() {
+      const code = encodeBackup();
+      navigator.clipboard.writeText(code).then(() => showToast("Đã copy mã sao lưu!"))
+        .catch(() => { document.getElementById("restoreCodeInput").value = code; showToast("Đã hiện mã ở ô bên dưới, hãy copy."); });
+    }
+    function downloadBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = `aptis-reading-on-thi-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+      showToast("Đã tải file sao lưu .json!");
+    }
+    function restoreFromCode() {
+      const raw = document.getElementById("restoreCodeInput").value;
+      if (!raw.trim()) { showToast("Vui lòng dán mã sao lưu trước!"); return; }
+      try {
+        const parsed = decodeBackup(raw);
+        if (!parsed || typeof parsed !== "object") throw new Error("Invalid");
+        state = Object.assign(defaultState(), parsed);
+        saveState(); closeBackupModal(); showToast("Khôi phục dữ liệu thành công!"); render();
+      } catch (e) { showToast("Mã sao lưu không hợp lệ!"); }
+    }
+    function importBackupJson(event) {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = Object.assign(defaultState(), JSON.parse(reader.result));
+          saveState(); closeBackupModal(); showToast("Đã nhập file sao lưu thành công!"); render();
+        } catch (e) { showToast("File .json không hợp lệ!"); }
+      };
+      reader.readAsText(file);
+    }
+    function resetAllProgressKeepVocab() {
+      if (!confirm("Xóa toàn bộ tiến độ làm bài và đánh dấu đã thuộc? (Sổ Từ Vựng vẫn giữ nguyên)")) return;
+      const keep = state.savedVocab; state = defaultState(); state.savedVocab = keep;
+      saveState(); closeBackupModal(); showToast("Đã đặt lại tiến độ học (giữ nguyên Sổ Từ Vựng)!"); render();
+    }
+
+    render();
+  </script>
+</body>
+</html>

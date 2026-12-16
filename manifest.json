@@ -1,0 +1,17 @@
+{
+  "name": "APTIS Reading · Ôn Thi Tổng Hợp (Bộ ĐỌC)",
+  "short_name": "Reading Ôn Thi",
+  "description": "Web App ôn thi APTIS Reading tổng hợp từ thư mục ĐỌC (P1: 5 đề, P2: 15 chủ đề, P3: 9 đề, P4: 11 bài) theo 4 bước học thật.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1d4ed8",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%231d4ed8'/%3E%3Ctext x='96' y='124' font-size='96' text-anchor='middle' fill='white'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -148,7 +148,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p1_1",
@@ -279,7 +280,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p1_2",
@@ -404,7 +406,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p1_3",
@@ -534,7 +537,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p1_4",
@@ -665,7 +669,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p1_5",
@@ -790,7 +795,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     }
   ],
   "part2": [
@@ -839,7 +845,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "film production",
           "meaning": "việc sản xuất phim"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_2",
@@ -886,7 +893,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "following time",
           "meaning": "khoảng thời gian tiếp theo"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_3",
@@ -929,7 +937,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "high ground",
           "meaning": "vùng đất cao"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_4",
@@ -972,7 +981,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "member of staff",
           "meaning": "nhân viên"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_5",
@@ -1015,7 +1025,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "front desk",
           "meaning": "quầy lễ tân / quầy tiếp nhận"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_6",
@@ -1058,7 +1069,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "further delays",
           "meaning": "sự chậm trễ thêm nữa"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_7",
@@ -1097,7 +1109,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "make corrections",
           "meaning": "sửa lỗi"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_8",
@@ -1136,7 +1149,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "bodybuilding competition",
           "meaning": "cuộc thi thể hình"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_9",
@@ -1175,7 +1189,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "for free",
           "meaning": "miễn phí"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_10",
@@ -1214,7 +1229,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "application form",
           "meaning": "đơn đăng ký"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_11",
@@ -1253,7 +1269,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "pour",
           "meaning": "rót, đổ"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_12",
@@ -1292,7 +1309,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "concentrate",
           "meaning": "tập trung"
         }
-      ]
+      ],
+      "in21": false
     },
     {
       "id": "on_p2_13",
@@ -1331,7 +1349,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "blender",
           "meaning": "máy xay sinh tố"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_14",
@@ -1370,7 +1389,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "hand in",
           "meaning": "nộp (đơn, bài)"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_15",
@@ -1413,7 +1433,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "contribute to",
           "meaning": "đóng góp vào"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_16",
@@ -1457,7 +1478,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "explanation",
           "meaning": "lời giải thích"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_17",
@@ -1501,7 +1523,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "individual work",
           "meaning": "công việc / bài tập cá nhân"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_18",
@@ -1541,7 +1564,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "registration",
           "meaning": "việc đăng ký"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_19",
@@ -1585,7 +1609,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "straight ahead",
           "meaning": "thẳng phía trước"
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p2_20",
@@ -1629,7 +1654,8 @@ window.APTIS_READING_UPDATE_DATA = {
           "word": "effective",
           "meaning": "hiệu quả"
         }
-      ]
+      ],
+      "in21": true
     }
   ],
   "part3": [
@@ -1844,7 +1870,8 @@ window.APTIS_READING_UPDATE_DATA = {
         }
       ],
       "id": "on_p3_0",
-      "label": "Test 0"
+      "label": "Test 0",
+      "in21": true
     },
     {
       "id": "on_p3_1",
@@ -2038,7 +2065,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p3_2",
@@ -2232,7 +2260,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p3_3",
@@ -2426,7 +2455,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p3_4",
@@ -2620,7 +2650,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p3_5",
@@ -2810,7 +2841,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p3_6",
@@ -3003,7 +3035,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": false
     },
     {
       "id": "on_p3_7",
@@ -3198,7 +3231,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p3_8",
@@ -3388,7 +3422,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p3_9",
@@ -3585,7 +3620,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     }
   ],
   "part4": [
@@ -3804,7 +3840,8 @@ window.APTIS_READING_UPDATE_DATA = {
       "id": "on_p4_0",
       "label": "Test 0",
       "shortTitle": "Mountain Summits",
-      "note": ""
+      "note": "",
+      "in21": true
     },
     {
       "id": "on_p4_1",
@@ -3984,7 +4021,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p4_2",
@@ -4168,7 +4206,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p4_3",
@@ -4379,7 +4418,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p4_4",
@@ -4559,7 +4599,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p4_5",
@@ -4739,7 +4780,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p4_6",
@@ -4919,7 +4961,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p4_7",
@@ -5098,7 +5141,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p4_8",
@@ -5278,7 +5322,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p4_9",
@@ -5456,7 +5501,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p4_10",
@@ -5635,7 +5681,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     },
     {
       "id": "on_p4_11",
@@ -5840,7 +5887,8 @@ window.APTIS_READING_UPDATE_DATA = {
             }
           ]
         }
-      ]
+      ],
+      "in21": true
     }
   ]
 };

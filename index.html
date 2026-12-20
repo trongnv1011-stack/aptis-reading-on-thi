@@ -217,6 +217,10 @@
       background: #ef4444; color: #fff; font-size: 10px; font-weight: 800;
       padding: 1px 5px; border-radius: 999px; margin-left: 3px;
     }
+    .in21-tag {
+      background: #0d9488; color: #fff; font-size: 10px; font-weight: 800;
+      padding: 1px 5px; border-radius: 999px; margin-left: 3px;
+    }
     .kw-box {
       margin-top: 8px; padding: 9px 11px; border-radius: 10px;
       background: #fefce8; border: 1px solid #fde047; font-size: 13px;
@@ -784,12 +788,15 @@
               const tp = getProg(t.id);
               return `
                 <button class="test-pill ${t.id === test.id ? "active" : ""}" onclick="selectTest('${partKey}','${t.id}')">
-                  ${esc(t.label)}${partKey === "part4" && t.shortTitle ? " · " + esc(t.shortTitle.slice(0, 18)) : ""}${t.isNew21 ? '<span class="new21-tag">21/12</span>' : ""}${tp.b1Done ? ' <span class="done-mark">✓</span>' : ""}
+                  ${esc(t.label)}${partKey === "part4" && t.shortTitle ? " · " + esc(t.shortTitle.slice(0, 18)) : ""}${t.isNew21 ? '<span class="new21-tag">21/12 ★</span>' : (t.in21 ? '<span class="in21-tag">21/12</span>' : "")}${tp.b1Done ? ' <span class="done-mark">✓</span>' : ""}
                 </button>
               `;
             }).join("")}
           </div>
           <button class="reset-btn" onclick="resetCurrentTestPart()">↺ Làm lại ${esc(test.label)}</button>
+        </div>
+        <div class="muted" style="font-size:11.5px; margin:-6px 0 10px;">
+          Chú thích: <span class="in21-tag" style="margin:0;">21/12</span> có trong bộ đề ngày 20–21/12 · <span class="new21-tag" style="margin:0;">21/12 ★</span> mới thêm ngày 21/12 · <em>để trống</em> = chỉ có ở đề ngày 18/12.
         </div>
 
         <div class="step-pills">

@@ -1,6 +1,6 @@
 // APTIS Reading Ôn Thi Tổng Hợp (Bộ ĐỌC) - Auto-validated dataset
 window.APTIS_READING_UPDATE_DATA = {
-  "appVersion": "1.0.0",
+  "appVersion": "2.0.0",
   "part1": [
     {
       "id": "on_p1_0",
@@ -666,6 +666,131 @@ window.APTIS_READING_UPDATE_DATA = {
           ]
         }
       ]
+    },
+    {
+      "id": "on_p1_5",
+      "label": "Cập nhật 3",
+      "shortTitle": "Trip to London",
+      "title": "Cập nhật 3 · Trip to London (Mới 21/12)",
+      "isNew21": true,
+      "items": [
+        {
+          "id": "on_p1_5_1",
+          "num": 1,
+          "before": "I will ",
+          "after": " a few days in London.",
+          "options": [
+            "spend",
+            "buy",
+            "make"
+          ],
+          "answer": "spend",
+          "viSummary": "Tôi sẽ dành vài ngày ở London.",
+          "tip": "Cụm từ cố định cực hay thi: 'spend + thời gian + in + địa điểm' (dành vài ngày ở London).",
+          "keywords": [
+            "spend a few days in London"
+          ],
+          "vocab": [
+            {
+              "word": "spend a few days",
+              "meaning": "dành vài ngày"
+            }
+          ]
+        },
+        {
+          "id": "on_p1_5_2",
+          "num": 2,
+          "before": "There are many ",
+          "after": " to visit in the city.",
+          "options": [
+            "places",
+            "rooms",
+            "roads"
+          ],
+          "answer": "places",
+          "viSummary": "Có rất nhiều địa điểm để tham quan trong thành phố.",
+          "tip": "Đi với động từ 'to visit in the city' (để tham quan trong thành phố) → 'places' (địa điểm).",
+          "keywords": [
+            "many places to visit"
+          ],
+          "vocab": [
+            {
+              "word": "places to visit",
+              "meaning": "các địa điểm để tham quan"
+            }
+          ]
+        },
+        {
+          "id": "on_p1_5_3",
+          "num": 3,
+          "before": "I will eat really nice ",
+          "after": ".",
+          "options": [
+            "food",
+            "drink",
+            "plate"
+          ],
+          "answer": "food",
+          "viSummary": "Tôi sẽ ăn những món ăn thực sự ngon.",
+          "tip": "Sau động từ 'eat' (ăn) chỉ có thể là 'food' (đồ ăn).",
+          "keywords": [
+            "eat really nice food"
+          ],
+          "vocab": [
+            {
+              "word": "nice food",
+              "meaning": "đồ ăn ngon"
+            }
+          ]
+        },
+        {
+          "id": "on_p1_5_4",
+          "num": 4,
+          "before": "I will pack my ",
+          "after": " tonight.",
+          "options": [
+            "clothes",
+            "houses",
+            "tables"
+          ],
+          "answer": "clothes",
+          "viSummary": "Tôi sẽ đóng gói quần áo vào tối nay.",
+          "tip": "Cụm từ du lịch quen thuộc: 'pack my clothes' (xếp/đóng gói quần áo).",
+          "keywords": [
+            "pack my clothes"
+          ],
+          "vocab": [
+            {
+              "word": "pack clothes",
+              "meaning": "đóng gói quần áo"
+            }
+          ]
+        },
+        {
+          "id": "on_p1_5_5",
+          "num": 5,
+          "before": "We will catch a ",
+          "after": " to the station.",
+          "options": [
+            "train",
+            "ship",
+            "bicycle"
+          ],
+          "answer": "train",
+          "viSummary": "Chúng tôi sẽ bắt tàu hỏa đến nhà ga.",
+          "tip": "Cụm động từ 'catch a train' (bắt tàu) kết hợp từ khóa 'station' (nhà ga).",
+          "keywords": [
+            "catch a train",
+            "to the station"
+          ],
+          "vocab": [
+            {
+              "word": "catch a train",
+              "meaning": "bắt tàu hỏa"
+            }
+          ]
+        }
+      ]
     }
   ],
   "part2": [
@@ -1287,6 +1412,222 @@ window.APTIS_READING_UPDATE_DATA = {
         {
           "word": "contribute to",
           "meaning": "đóng góp vào"
+        }
+      ]
+    },
+    {
+      "id": "on_p2_16",
+      "label": "Đề 16",
+      "topic": "Booking an Appointment with a Teacher (Mới 21/12)",
+      "isNew21": true,
+      "intro": "Follow the steps below if you would like to book an appointment with a teacher.",
+      "scrambled": [
+        "First, open your school’s website and press the button for booking appointments.",
+        "Pick one of these days that suits your schedule and leave a message.",
+        "The next screen will show the days when the teacher is available.",
+        "This explanation lets the teacher understand your situation before the meeting.",
+        "In this message, you should explain the question you want to ask."
+      ],
+      "correctOrder": [
+        "First, open your school’s website and press the button for booking appointments.",
+        "The next screen will show the days when the teacher is available.",
+        "Pick one of these days that suits your schedule and leave a message.",
+        "In this message, you should explain the question you want to ask.",
+        "This explanation lets the teacher understand your situation before the meeting."
+      ],
+      "clues": [
+        "First, open your school’s website ... press the button",
+        "The next screen will show the days",
+        "one of these days ... leave a message",
+        "In this message, you should explain",
+        "This explanation (= explain) lets the teacher understand"
+      ],
+      "viSummary": "0. Hãy làm theo các bước dưới đây nếu bạn muốn đặt lịch hẹn với giáo viên.\n1. Đầu tiên, mở trang web của trường và bấm nút đặt lịch hẹn.\n2. Màn hình tiếp theo sẽ hiển thị các ngày giáo viên rảnh.\n3. Chọn một trong những ngày phù hợp với lịch của bạn và để lại tin nhắn.\n4. Trong tin nhắn này, bạn nên giải thích câu hỏi muốn hỏi.\n5. Lời giải thích này giúp giáo viên hiểu tình huống của bạn trước buổi gặp.",
+      "tip": "Chuỗi móc nối từ khóa siêu mượt:\n• Câu 1: 'First... press the button' → Câu 2: 'The next screen... the days' → Câu 3: 'one of these days... leave a message' → Câu 4: 'In this message... explain' → Câu 5: 'This explanation'.",
+      "vocab": [
+        {
+          "word": "book an appointment",
+          "meaning": "đặt lịch hẹn"
+        },
+        {
+          "word": "suit one's schedule",
+          "meaning": "phù hợp với lịch trình của ai"
+        },
+        {
+          "word": "explanation",
+          "meaning": "lời giải thích"
+        }
+      ]
+    },
+    {
+      "id": "on_p2_17",
+      "label": "Đề 17",
+      "topic": "Instructions to the Library (Mới 21/12)",
+      "isNew21": true,
+      "intro": "The library is open to all our students every day of the week.",
+      "scrambled": [
+        "They provide you with a quiet place, so that you can concentrate on your individual work.",
+        "He will check your details, register you on the system, and give you a library card.",
+        "Besides using their resources, you can reserve one of their study rooms.",
+        "You will need this to enter the main part of the building, and borrow books.",
+        "When you arrive at the main entrance, the security staff will ask your name and student number."
+      ],
+      "correctOrder": [
+        "When you arrive at the main entrance, the security staff will ask your name and student number.",
+        "He will check your details, register you on the system, and give you a library card.",
+        "You will need this to enter the main part of the building, and borrow books.",
+        "Besides using their resources, you can reserve one of their study rooms.",
+        "They provide you with a quiet place, so that you can concentrate on your individual work."
+      ],
+      "clues": [
+        "arrive at the main entrance ... security staff",
+        "He (= security staff) ... give you a library card",
+        "need this (= library card) ... borrow books",
+        "Besides using their resources ... study rooms",
+        "They (= study rooms) provide you with a quiet place"
+      ],
+      "viSummary": "0. Thư viện mở cửa cho tất cả sinh viên mọi ngày trong tuần.\n1. Khi đến cổng chính, nhân viên bảo vệ sẽ hỏi tên và mã sinh viên của bạn.\n2. Anh ấy sẽ kiểm tra thông tin, đăng ký lên hệ thống và cấp thẻ thư viện cho bạn.\n3. Bạn sẽ cần thẻ này để vào khu vực chính của tòa nhà và mượn sách.\n4. Ngoài việc dùng tài liệu, bạn có thể đặt một trong các phòng học nhóm/tự học.\n5. Các phòng này cung cấp không gian yên tĩnh để bạn tập trung làm việc cá nhân.",
+      "tip": "Đi theo đại từ thay thế 5/5 không lệch:\n• 'security staff' (1) → 'He... library card' (2) → 'need this' (= card) (3) → 'study rooms' (4) → 'They provide a quiet place' (= study rooms) (5).",
+      "vocab": [
+        {
+          "word": "register on the system",
+          "meaning": "đăng ký lên hệ thống"
+        },
+        {
+          "word": "reserve a study room",
+          "meaning": "đặt trước phòng học"
+        },
+        {
+          "word": "individual work",
+          "meaning": "công việc / bài tập cá nhân"
+        }
+      ]
+    },
+    {
+      "id": "on_p2_18",
+      "label": "Đề 18",
+      "topic": "Registering for an Online Course (Mới 21/12)",
+      "isNew21": true,
+      "intro": "The website has many different courses for students.",
+      "scrambled": [
+        "When you are ready, you click the \"Register\" button for that course.",
+        "You look at the list and choose a course with a time that suits you.",
+        "You will get a message on the screen that says your registration was successful.",
+        "The website asks you to give some personal details, such as your name and age.",
+        "You can see all the details of your order and click the button to pay."
+      ],
+      "correctOrder": [
+        "You look at the list and choose a course with a time that suits you.",
+        "When you are ready, you click the \"Register\" button for that course.",
+        "The website asks you to give some personal details, such as your name and age.",
+        "You can see all the details of your order and click the button to pay.",
+        "You will get a message on the screen that says your registration was successful."
+      ],
+      "clues": [
+        "look at the list and choose a course",
+        "click the \"Register\" button for that course",
+        "give some personal details",
+        "details of your order and click the button to pay",
+        "message on the screen ... registration was successful"
+      ],
+      "viSummary": "0. Trang web có nhiều khóa học khác nhau cho học viên.\n1. Bạn xem danh sách và chọn khóa học có khung giờ phù hợp.\n2. Khi đã sẵn sàng, bạn nhấn nút 'Đăng ký' (Register) cho khóa học đó.\n3. Trang web yêu cầu bạn nhập một số thông tin cá nhân như tên và tuổi.\n4. Bạn xem toàn bộ chi tiết đơn hàng và nhấn nút thanh toán.\n5. Bạn sẽ nhận được thông báo trên màn hình xác nhận đăng ký thành công.",
+      "tip": "Trình tự mua/đăng ký online cực quen:\n• Chọn khóa học ('choose a course') (1) → Bấm Register 'for that course' (2) → Điền thông tin cá nhân (3) → Xem đơn hàng & thanh toán ('pay') (4) → Thông báo thành công ('successful') (5).",
+      "vocab": [
+        {
+          "word": "personal details",
+          "meaning": "thông tin cá nhân"
+        },
+        {
+          "word": "registration",
+          "meaning": "việc đăng ký"
+        }
+      ]
+    },
+    {
+      "id": "on_p2_19",
+      "label": "Đề 19",
+      "topic": "Finding the Hotel (Mới 21/12)",
+      "isNew21": true,
+      "intro": "",
+      "scrambled": [
+        "When you are out on the street, follow the road signs and drive straight towards the hotel for about three kilometres.",
+        "You will see two cafés. Turn left there.",
+        "Once you have turned left, keep going straight ahead and you will arrive at the hotel.",
+        "To get there, go down to the basement and pick up the motorbike that is ready for you.",
+        "You can find the hotel easily, because it is a tall building painted white and blue."
+      ],
+      "correctOrder": [
+        "You can find the hotel easily, because it is a tall building painted white and blue.",
+        "To get there, go down to the basement and pick up the motorbike that is ready for you.",
+        "When you are out on the street, follow the road signs and drive straight towards the hotel for about three kilometres.",
+        "You will see two cafés. Turn left there.",
+        "Once you have turned left, keep going straight ahead and you will arrive at the hotel."
+      ],
+      "clues": [
+        "find the hotel easily ... tall building painted white and blue",
+        "To get there ... go down to the basement ... pick up the motorbike",
+        "out on the street ... drive straight ... three kilometres",
+        "two cafés. Turn left there",
+        "Once you have turned left ... arrive at the hotel"
+      ],
+      "viSummary": "1. Bạn có thể tìm thấy khách sạn dễ dàng vì đó là tòa nhà cao sơn màu trắng và xanh dương.\n2. Để đến đó, hãy xuống tầng hầm và lấy chiếc xe máy đã chuẩn bị sẵn cho bạn.\n3. Khi ra đến đường phố, hãy đi theo biển chỉ dẫn và chạy thẳng về phía khách sạn khoảng 3 km.\n4. Bạn sẽ thấy hai quán cà phê. Rẽ trái ở đó.\n5. Sau khi đã rẽ trái, cứ đi thẳng tiếp là bạn sẽ tới khách sạn.",
+      "tip": "Mạch chỉ đường siêu logic:\n• Giới thiệu nhận diện khách sạn (1) → 'To get there' xuống tầng hầm lấy xe (2) → 'out on the street' chạy thẳng 3km (3) → 'Turn left there' (4) → 'Once you have turned left' tới nơi (5).",
+      "vocab": [
+        {
+          "word": "basement",
+          "meaning": "tầng hầm"
+        },
+        {
+          "word": "road signs",
+          "meaning": "biển chỉ dẫn đường"
+        },
+        {
+          "word": "straight ahead",
+          "meaning": "thẳng phía trước"
+        }
+      ]
+    },
+    {
+      "id": "on_p2_20",
+      "label": "Đề 20",
+      "topic": "English Class (Mới 21/12)",
+      "isNew21": true,
+      "intro": "Last month, I joined an English class at a language school near my home.",
+      "scrambled": [
+        "Best of all, the students feel relaxed in class, so I really like going there.",
+        "She also has many years of experience, so she knows how to explain things clearly.",
+        "The first thing I noticed was that the classroom has modern equipment, such as computers and learning software.",
+        "Because of the tools and the teacher, our lessons are fun, interesting and effective.",
+        "The teacher uses these tools in every lesson to teach us in new ways."
+      ],
+      "correctOrder": [
+        "The first thing I noticed was that the classroom has modern equipment, such as computers and learning software.",
+        "The teacher uses these tools in every lesson to teach us in new ways.",
+        "She also has many years of experience, so she knows how to explain things clearly.",
+        "Because of the tools and the teacher, our lessons are fun, interesting and effective.",
+        "Best of all, the students feel relaxed in class, so I really like going there."
+      ],
+      "clues": [
+        "The first thing I noticed ... modern equipment",
+        "The teacher uses these tools (= modern equipment)",
+        "She (= the teacher) also has many years of experience",
+        "Because of the tools and the teacher",
+        "Best of all ... really like going there"
+      ],
+      "viSummary": "0. Tháng trước tôi tham gia một lớp tiếng Anh tại trung tâm gần nhà.\n1. Điều đầu tiên tôi nhận thấy là lớp học có trang thiết bị hiện đại như máy tính và phần mềm học tập.\n2. Giáo viên sử dụng những công cụ này trong mỗi bài học để dạy theo cách mới.\n3. Cô ấy còn có nhiều năm kinh nghiệm nên biết cách giải thích rất rõ ràng.\n4. Nhờ có công cụ và giáo viên, các buổi học rất vui, thú vị và hiệu quả.\n5. Tuyệt vời nhất là học viên thấy thoải mái trên lớp nên tôi rất thích đến đó.",
+      "tip": "Móc nối chuẩn 100%:\n• 'The first thing I noticed... modern equipment' (1) → 'The teacher uses these tools' (2) → 'She also has...' (= teacher) (3) → 'Because of the tools and the teacher' gộp ý câu 2+3 (4) → 'Best of all' chốt đoạn (5).",
+      "vocab": [
+        {
+          "word": "modern equipment",
+          "meaning": "trang thiết bị hiện đại"
+        },
+        {
+          "word": "learning software",
+          "meaning": "phần mềm học tập"
+        },
+        {
+          "word": "effective",
+          "meaning": "hiệu quả"
         }
       ]
     }
@@ -3044,6 +3385,203 @@ window.APTIS_READING_UPDATE_DATA = {
             {
               "word": "learn about the past",
               "meaning": "tìm hiểu về quá khứ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on_p3_9",
+      "label": "Cập nhật 7",
+      "topic": "Fashion Factory (Mới 21/12)",
+      "isNew21": true,
+      "people": [
+        {
+          "id": "A",
+          "name": "Sukvinda (A)",
+          "text": "I've heard that Fashion Factory is a very popular new website and that lots of people love it, but it isn't for me. That way of shopping seems a bit wrong. For me, shopping is a day out with friends instead of just something done in front of a screen. For delivery, it may take days for the items to arrive. You will never know whether you will like an item. I don't have the patience to wait for my items.",
+          "viSummary": "Fashion Factory không hợp với tôi. Với tôi đi mua sắm là một ngày ra ngoài chơi cùng bạn bè chứ không phải ngồi trước màn hình. Giao hàng mất nhiều ngày và tôi không đủ kiên nhẫn để chờ đợi.",
+          "keywords": [
+            "day out with friends",
+            "don't have the patience to wait for my items"
+          ],
+          "vocab": [
+            {
+              "word": "day out",
+              "meaning": "ngày đi chơi bên ngoài"
+            },
+            {
+              "word": "patience",
+              "meaning": "sự kiên nhẫn"
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Alias (B)",
+          "text": "I've bought a lot of clothes from Fashion Factory because I struggle with mobility, so a quality online shop is very important to me. They have many nice clothes, so I can buy a lot. In addition, delivery days are also exciting because I like to try on all the items. I can choose my favorite ones and send half of them back by post. Apparently, it's normal when shopping online.",
+          "viSummary": "Tôi mua rất nhiều quần áo từ Fashion Factory vì tôi gặp khó khăn trong việc di chuyển. Họ có nhiều đồ đẹp nên tôi mua rất nhiều, thử hết ở nhà, giữ món yêu thích và gửi trả lại một nửa qua bưu điện.",
+          "keywords": [
+            "bought a lot of clothes",
+            "send half of them back by post"
+          ],
+          "vocab": [
+            {
+              "word": "struggle with mobility",
+              "meaning": "gặp khó khăn trong việc đi lại/di chuyển"
+            },
+            {
+              "word": "try on",
+              "meaning": "mặc thử (quần áo)"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Helmi (C)",
+          "text": "I do a lot of shopping online. But I should slow down because my bank balance is suffering. I don’t like to return things, so I've learnt to ask a lot of questions before buying. Shopping at the Fashion Factory is no exception. I asked a lot about the products, and the staff answered all my questions. They are friendlier and more enthusiastic than some of the staff in other shops in town, and they understand the products.",
+          "viSummary": "Tôi mua sắm online rất nhiều đến mức số dư tài khoản bị ảnh hưởng. Tôi hay hỏi kỹ trước khi mua và nhân viên Fashion Factory trả lời hết mọi câu hỏi — họ thân thiện, nhiệt tình và am hiểu sản phẩm hơn các cửa hàng khác.",
+          "keywords": [
+            "bank balance is suffering",
+            "staff answered all my questions",
+            "friendlier and more enthusiastic"
+          ],
+          "vocab": [
+            {
+              "word": "bank balance",
+              "meaning": "số dư tài khoản ngân hàng"
+            },
+            {
+              "word": "enthusiastic",
+              "meaning": "nhiệt tình"
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "name": "Pedro (D)",
+          "text": "Fashion Factory doesn’t have a lot of men's clothing. I think online items look cheap. However, I decided to give it a chance and paid a lot of money to buy some items from them. But I think they are not worth the money because they are cheap-looking. I guess they just want to get rid of them because you can’t touch the items first. I tried calling them but got no response.",
+          "viSummary": "Fashion Factory ít đồ nam và hàng trông rẻ tiền. Dù đã thử chi nhiều tiền mua nhưng tôi thấy không đáng đồng tiền vì trông kém chất lượng, gọi điện thì không ai nghe máy.",
+          "keywords": [
+            "not worth the money",
+            "cheap-looking",
+            "got no response"
+          ],
+          "vocab": [
+            {
+              "word": "cheap-looking",
+              "meaning": "trông rẻ tiền / kém sang"
+            },
+            {
+              "word": "get rid of",
+              "meaning": "tống khứ, đẩy đi cho hết"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "on_p3_9_q1",
+          "num": 1,
+          "question": "Who doesn’t want to wait at home for items to arrive?",
+          "answer": "A",
+          "viSummary": "Ai không muốn ngồi nhà chờ hàng giao tới?",
+          "tip": "Sukvinda (A): 'it may take days for the items to arrive... I don't have the patience to wait for my items'.",
+          "evidence": "don't have the patience to wait for my items",
+          "vocab": [
+            {
+              "word": "items to arrive",
+              "meaning": "hàng hóa giao tới"
+            }
+          ]
+        },
+        {
+          "id": "on_p3_9_q2",
+          "num": 2,
+          "question": "Who prefers shopping at a real shop in town?",
+          "answer": "A",
+          "viSummary": "Ai thích mua sắm ở cửa hàng thực tế ngoài phố hơn?",
+          "tip": "Sukvinda (A): 'shopping is a day out with friends instead of just something done in front of a screen'.",
+          "evidence": "shopping is a day out with friends instead of ... in front of a screen",
+          "vocab": [
+            {
+              "word": "real shop",
+              "meaning": "cửa hàng thực tế"
+            }
+          ]
+        },
+        {
+          "id": "on_p3_9_q3",
+          "num": 3,
+          "question": "Who has a huge collection of clothes?",
+          "answer": "B",
+          "viSummary": "Ai có một bộ sưu tập quần áo khổng lồ?",
+          "tip": "Alias (B): 'I've bought a lot of clothes from Fashion Factory... They have many nice clothes, so I can buy a lot'.",
+          "evidence": "bought a lot of clothes ... so I can buy a lot",
+          "vocab": [
+            {
+              "word": "huge collection",
+              "meaning": "bộ sưu tập khổng lồ"
+            }
+          ]
+        },
+        {
+          "id": "on_p3_9_q4",
+          "num": 4,
+          "question": "Who takes advantage of returning purchases?",
+          "answer": "B",
+          "viSummary": "Ai tận dụng chính sách trả hàng sau khi mua?",
+          "tip": "Alias (B): 'try on all the items. I can choose my favorite ones and send half of them back by post'.",
+          "evidence": "choose my favorite ones and send half of them back by post",
+          "vocab": [
+            {
+              "word": "take advantage of",
+              "meaning": "tận dụng"
+            }
+          ]
+        },
+        {
+          "id": "on_p3_9_q5",
+          "num": 5,
+          "question": "Who spends a lot of money online?",
+          "answer": "C",
+          "viSummary": "Ai tiêu rất nhiều tiền mua sắm trực tuyến?",
+          "tip": "Helmi (C): 'I do a lot of shopping online. But I should slow down because my bank balance is suffering'.",
+          "evidence": "do a lot of shopping online ... my bank balance is suffering",
+          "vocab": [
+            {
+              "word": "slow down",
+              "meaning": "chậm lại, tiết chế lại"
+            }
+          ]
+        },
+        {
+          "id": "on_p3_9_q6",
+          "num": 6,
+          "question": "Who feels satisfied with the customer service?",
+          "answer": "C",
+          "viSummary": "Ai hài lòng với dịch vụ chăm sóc khách hàng?",
+          "tip": "Helmi (C): 'staff answered all my questions. They are friendlier and more enthusiastic... understand the products'.",
+          "evidence": "staff answered all my questions. They are friendlier and more enthusiastic",
+          "vocab": [
+            {
+              "word": "customer service",
+              "meaning": "dịch vụ chăm sóc khách hàng"
+            }
+          ]
+        },
+        {
+          "id": "on_p3_9_q7",
+          "num": 7,
+          "question": "Who finds the quality of products poor?",
+          "answer": "D",
+          "viSummary": "Ai thấy chất lượng sản phẩm kém?",
+          "tip": "Pedro (D): 'online items look cheap... not worth the money because they are cheap-looking'.",
+          "evidence": "not worth the money because they are cheap-looking",
+          "vocab": [
+            {
+              "word": "quality of products",
+              "meaning": "chất lượng sản phẩm"
             }
           ]
         }
@@ -5094,6 +5632,211 @@ window.APTIS_READING_UPDATE_DATA = {
             {
               "word": "entry fees",
               "meaning": "phí vào cửa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on_p4_11",
+      "label": "Cập nhật 9",
+      "shortTitle": "Experiential Travelling",
+      "topic": "Experiential Travelling (Mới 21/12)",
+      "isNew21": true,
+      "note": "Đề trọng điểm mới xuất hiện ngày 20–21/12! Học kỹ từ khóa vàng & bộ 7 tiêu đề này.",
+      "headings": [
+        "Feeling connected to the place you visit",
+        "Save money through the initiative",
+        "An experience that isn’t satisfying",
+        "Reflecting a concern for the environment",
+        "A different approach to travelling",
+        "A greater sense of freedom",
+        "An opportunity to learn"
+      ],
+      "paragraphs": [
+        {
+          "id": "on_p4_11_A",
+          "letter": "A",
+          "text": "Tour groups often follow fixed itineraries and visit popular tourist attractions. Tour guides show them the highlights and pause briefly to allow tourists to take photos as proof that they have been there. However, visitors rarely have enough time for real contemplation and engagement with these places. They simply rush from one attraction to another, following the schedule without having a chance to explore things in greater depth. As a result, although they can say they have visited these famous destinations, they may not have truly experienced or appreciated them.",
+          "answer": "An experience that isn’t satisfying",
+          "viSummary": "Các đoàn tour thường đi theo lịch trình cố định, dừng vội để chụp ảnh làm bằng chứng mà hiếm khi có thời gian chiêm nghiệm hay gắn kết thực sự. Họ vội vã chạy từ điểm này sang điểm khác nên dù đã ghé thăm nhưng không thực sự trải nghiệm hay cảm nhận trọn vẹn.",
+          "tip": "'rarely have enough time for real contemplation', 'simply rush from one attraction to another', 'may not have truly experienced or appreciated them' = trải nghiệm không trọn vẹn/chưa thỏa mãn → 'An experience that isn’t satisfying'.",
+          "keywords": [
+            "fixed itineraries",
+            "rarely have enough time",
+            "simply rush",
+            "not have truly experienced or appreciated"
+          ],
+          "vocab": [
+            {
+              "word": "fixed itinerary",
+              "meaning": "lịch trình cố định"
+            },
+            {
+              "word": "contemplation",
+              "meaning": "sự chiêm nghiệm, suy ngẫm"
+            },
+            {
+              "word": "in greater depth",
+              "meaning": "một cách sâu sắc hơn"
+            }
+          ]
+        },
+        {
+          "id": "on_p4_11_B",
+          "letter": "B",
+          "text": "Mass tourism often requires travellers to follow fixed itineraries, meaning they may not have enough time to fully appreciate the beauty of each destination. However, an alternative approach known as experiential travel has emerged. It allows tourists to explore places freely without necessarily following a fixed schedule. Instead of rushing between popular attractions, they can enjoy local experiences and discover hidden gems at their own pace. This travel trend is gaining popularity among those who want more meaningful and memorable journeys.",
+          "answer": "A different approach to travelling",
+          "viSummary": "Khác với du lịch đại trà gò bó, một hướng tiếp cận thay thế gọi là du lịch trải nghiệm (experiential travel) đã xuất hiện, cho phép du khách tự do khám phá trải nghiệm địa phương và những viên ngọc ẩn theo nhịp độ riêng.",
+          "tip": "Khớp trực diện câu 2: 'an alternative approach known as experiential travel has emerged' (alternative approach = different approach) → 'A different approach to travelling'.",
+          "keywords": [
+            "alternative approach",
+            "experiential travel has emerged",
+            "discover hidden gems"
+          ],
+          "vocab": [
+            {
+              "word": "mass tourism",
+              "meaning": "du lịch đại trà"
+            },
+            {
+              "word": "hidden gems",
+              "meaning": "những điểm đẹp ít người biết (viên ngọc ẩn)"
+            },
+            {
+              "word": "at one's own pace",
+              "meaning": "theo nhịp độ riêng của mình"
+            }
+          ]
+        },
+        {
+          "id": "on_p4_11_C",
+          "letter": "C",
+          "text": "Traditional tours require tourists to follow fixed itineraries and quickly move on to staged destinations by bus. As a result, they rarely have enough time to truly experience the places they visit and often remain mere observers of local life. In contrast, experiential travel allows visitors to become more involved in the local community. They can enjoy authentic experiences, such as living with local people, cooking, cleaning or taking part in seasonal festivals. This helps them develop a deeper connection with the places they visit and understand the local culture better.",
+          "answer": "Feeling connected to the place you visit",
+          "viSummary": "Khác với tour truyền thống chỉ đứng ngoài quan sát, du lịch trải nghiệm cho phép du khách hòa nhập cộng đồng địa phương: sống cùng người dân, nấu ăn, tham gia lễ hội theo mùa, giúp tạo sự kết nối sâu sắc với nơi họ đến.",
+          "tip": "Khớp nguyên văn câu chốt: 'develop a deeper connection with the places they visit' + 'involved in the local community' → 'Feeling connected to the place you visit'.",
+          "keywords": [
+            "involved in the local community",
+            "authentic experiences",
+            "develop a deeper connection with the places they visit"
+          ],
+          "vocab": [
+            {
+              "word": "mere observers",
+              "meaning": "chỉ là những người đứng ngoài quan sát"
+            },
+            {
+              "word": "authentic experiences",
+              "meaning": "trải nghiệm chân thực"
+            },
+            {
+              "word": "seasonal festivals",
+              "meaning": "lễ hội theo mùa"
+            }
+          ]
+        },
+        {
+          "id": "on_p4_11_D",
+          "letter": "D",
+          "text": "In addition, experiential travel provides tourists with an opportunity to develop self-awareness and learn more about themselves. It helps them recognise their personal values while gaining a deeper understanding of different cultural values and traditions. By stepping outside their comfort zones and experiencing local lifestyles, they can broaden their horizons and gain valuable life lessons. Therefore, this type of travel is not only rewarding but also highly educational.",
+          "answer": "An opportunity to learn",
+          "viSummary": "Du lịch trải nghiệm mang đến cơ hội phát triển nhận thức bản thân, hiểu sâu hơn các giá trị văn hóa, bước ra khỏi vùng an toàn để mở rộng tầm nhìn và rút ra bài học cuộc sống quý giá — vừa bổ ích vừa mang tính giáo dục cao.",
+          "tip": "Hàng loạt từ khóa học hỏi: 'opportunity to... learn more', 'broaden their horizons', 'valuable life lessons', 'highly educational' → 'An opportunity to learn'.",
+          "keywords": [
+            "opportunity to develop self-awareness and learn",
+            "valuable life lessons",
+            "highly educational"
+          ],
+          "vocab": [
+            {
+              "word": "self-awareness",
+              "meaning": "sự tự nhận thức bản thân"
+            },
+            {
+              "word": "comfort zone",
+              "meaning": "vùng an toàn"
+            },
+            {
+              "word": "broaden one's horizons",
+              "meaning": "mở rộng tầm nhìn / hiểu biết"
+            }
+          ]
+        },
+        {
+          "id": "on_p4_11_E",
+          "letter": "E",
+          "text": "Traditional tours often involve holidaymakers queuing at popular tourist attractions, staying in standard hotels and following fixed itineraries. They have to move quickly from one pre-arranged destination to another, leaving little opportunity to explore new places. In contrast, experiential travel gives tourists greater freedom to arrange their own itineraries and discover places at their own pace. They have more control over their time and travel plans, allowing them to enjoy a more flexible and independent holiday.",
+          "answer": "A greater sense of freedom",
+          "viSummary": "Khác với tour truyền thống phải xếp hàng và chạy theo lịch sắp sẵn, du lịch trải nghiệm mang lại sự tự do lớn hơn để tự sắp xếp lịch trình, chủ động thời gian và tận hưởng kỳ nghỉ linh hoạt, độc lập.",
+          "tip": "Khớp nguyên văn câu 3: 'gives tourists greater freedom to arrange their own itineraries', 'more control over their time', 'flexible and independent' → 'A greater sense of freedom'.",
+          "keywords": [
+            "gives tourists greater freedom",
+            "arrange their own itineraries",
+            "flexible and independent"
+          ],
+          "vocab": [
+            {
+              "word": "holidaymakers",
+              "meaning": "người đi nghỉ mát"
+            },
+            {
+              "word": "pre-arranged",
+              "meaning": "được sắp xếp từ trước"
+            }
+          ]
+        },
+        {
+          "id": "on_p4_11_F",
+          "letter": "F",
+          "text": "The expansion of tourism is inevitable, and experiential travel is no exception. However, mass tourism has raised concerns about environmental problems, as large numbers of tourists visit popular destinations every season. This can put pressure on natural resources and damage the local environment. In contrast, experiential travel places greater emphasis on sustainability. It encourages tourists to respect the local environment, cultural values and traditions rather than simply focusing on sightseeing. By promoting responsible travel practices, this approach can help protect destinations and preserve their unique identities for future generations.",
+          "answer": "Reflecting a concern for the environment",
+          "viSummary": "Du lịch đại trà gây áp lực lên tài nguyên và hủy hoại môi trường, trong khi du lịch trải nghiệm nhấn mạnh tính bền vững, khuyến khích tôn trọng môi trường địa phương và thúc đẩy du lịch có trách nhiệm để bảo vệ điểm đến cho thế hệ sau.",
+          "tip": "Khớp trực tiếp: 'raised concerns about environmental problems', 'emphasis on sustainability', 'respect the local environment', 'responsible travel' → 'Reflecting a concern for the environment'.",
+          "keywords": [
+            "concerns about environmental problems",
+            "emphasis on sustainability",
+            "respect the local environment"
+          ],
+          "vocab": [
+            {
+              "word": "inevitable",
+              "meaning": "không thể tránh khỏi"
+            },
+            {
+              "word": "natural resources",
+              "meaning": "tài nguyên thiên nhiên"
+            },
+            {
+              "word": "responsible travel",
+              "meaning": "du lịch có trách nhiệm"
+            }
+          ]
+        },
+        {
+          "id": "on_p4_11_G",
+          "letter": "G",
+          "text": "As the demand for experiential travel increases, many companies offer travel packages with a hefty price tag, requiring a significant outlay. However, there is no better person to plan your trip than yourself. By arranging your own itinerary based on your interests and needs, you can avoid unnecessary expenses and save money.",
+          "answer": "Save money through the initiative",
+          "viSummary": "Nhiều công ty bán gói du lịch trải nghiệm với giá đắt đỏ. Tuy nhiên không ai lên kế hoạch chuyến đi tốt bằng chính bạn — chủ động tự sắp xếp lịch trình theo sở thích giúp tránh chi phí thừa và tiết kiệm tiền.",
+          "tip": "Khớp trực tiếp câu cuối: 'plan your trip... yourself' (= initiative / sự chủ động) + 'avoid unnecessary expenses and save money' → 'Save money through the initiative'.",
+          "keywords": [
+            "hefty price tag",
+            "plan your trip than yourself",
+            "avoid unnecessary expenses and save money"
+          ],
+          "vocab": [
+            {
+              "word": "hefty price tag",
+              "meaning": "mức giá đắt đỏ"
+            },
+            {
+              "word": "significant outlay",
+              "meaning": "khoản chi tiêu lớn"
+            },
+            {
+              "word": "initiative",
+              "meaning": "sự chủ động, sáng kiến"
             }
           ]
         }

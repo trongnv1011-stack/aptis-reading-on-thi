@@ -1,7 +1,7 @@
 {
-  "name": "APTIS Reading · Ôn Thi Tổng Hợp (Bộ ĐỌC)",
+  "name": "APTIS Reading · Trọng Điểm 21/12",
   "short_name": "Reading Ôn Thi",
-  "description": "Web App ôn thi APTIS Reading tổng hợp từ thư mục ĐỌC (P1: 5 đề, P2: 15 chủ đề, P3: 9 đề, P4: 11 bài) theo 4 bước học thật.",
+  "description": "Web App ôn thi APTIS Reading trọng điểm 20-21/12 (P1: 6 đề, P2: 20 chủ đề, P3: 10 đề, P4: 12 bài) kèm Keyword nghe & Flashcard tổng hợp từ vựng.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f8fafc",

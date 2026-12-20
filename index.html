@@ -212,6 +212,24 @@
     .vocab-save-btn.saved { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
     .master-btn { padding: 6px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 700; background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
     .master-btn.mastered { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    
+    .new21-tag {
+      background: #ef4444; color: #fff; font-size: 10px; font-weight: 800;
+      padding: 1px 5px; border-radius: 999px; margin-left: 3px;
+    }
+    .kw-box {
+      margin-top: 8px; padding: 9px 11px; border-radius: 10px;
+      background: #fefce8; border: 1px solid #fde047; font-size: 13px;
+    }
+    .kw-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .kw-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px; border-radius: 999px;
+      background: #ffffff; border: 1px solid #facc15;
+      font-size: 12.5px; font-weight: 700; color: #854d0e;
+    }
+    .kw-pill:active { transform: scale(0.97); }
+
     .kw-mark { background: #fef08a; color: #713f12; padding: 0 3px; border-radius: 4px; font-weight: 700; }
 
     .fc-box {
@@ -252,7 +270,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-title">🎯 APTIS Reading · Ôn Thi Tổng Hợp</span>
-        <span class="brand-sub">Bộ ĐỌC · P1(5) · P2(15) · P3(9) · P4(11)</span>
+        <span class="brand-sub">Trọng điểm 21/12 · P1(6) · P2(20) · P3(10) · P4(12)</span>
       </div>
       <div class="top-actions">
         <button class="icon-btn primary-tint" onclick="switchTab('vocab')">
@@ -317,7 +335,7 @@
         drillSub: "tips",
         drillFilter: "all",
         drillTestFilter: "all",
-        vocabSub: "list",
+        vocabSub: "bank",
         vocabFilter: "all",
         vocabSearch: "",
         progress: {},
@@ -350,7 +368,12 @@
       mixAnswers: {},
       mixSubmitted: false,
       mixShowText: {},
-      vQuiz: null
+      vQuiz: null,
+      bankFilter: "new21",
+      bankMode: "table",
+      bankSearch: "",
+      bankFcIdx: 0,
+      bankFcFlipped: false
     };
 
     function loadState() {
@@ -449,28 +472,62 @@
 
     function getPartVocabBank(partKey) {
       const seen = new Set(), list = [];
-      const add = (v, source) => {
+      const add = (v, source, isNew21) => {
+        if (partKey === "new21" && !isNew21) return;
         const k = (v.word || "").trim().toLowerCase();
         if (!k || seen.has(k)) return;
         seen.add(k);
-        list.push({ key: k, word: v.word, meaning: v.meaning, source });
+        list.push({ key: k, word: v.word, meaning: v.meaning, source, isNew21: !!isNew21 });
       };
-      if (partKey === "part1" || partKey === "all") {
-        DATA.part1.forEach(t => t.items.forEach(it => (it.vocab || []).forEach(v => add(v, `Part 1 · ${t.label}`))));
+      if (partKey === "part1" || partKey === "all" || partKey === "new21") {
+        DATA.part1.forEach(t => t.items.forEach(it => (it.vocab || []).forEach(v => add(v, `Part 1 · ${t.label}`, t.isNew21))));
       }
-      if (partKey === "part2" || partKey === "all") {
-        DATA.part2.forEach(t => (t.vocab || []).forEach(v => add(v, `Part 2 · ${t.label}`)));
+      if (partKey === "part2" || partKey === "all" || partKey === "new21") {
+        DATA.part2.forEach(t => (t.vocab || []).forEach(v => add(v, `Part 2 · ${t.label}`, t.isNew21)));
       }
-      if (partKey === "part3" || partKey === "all") {
+      if (partKey === "part3" || partKey === "all" || partKey === "new21") {
         DATA.part3.forEach(t => {
-          t.people.forEach(p => (p.vocab || []).forEach(v => add(v, `Part 3 · ${t.label}`)));
-          t.questions.forEach(q => (q.vocab || []).forEach(v => add(v, `Part 3 · ${t.label}`)));
+          t.people.forEach(p => (p.vocab || []).forEach(v => add(v, `Part 3 · ${t.label}`, t.isNew21)));
+          t.questions.forEach(q => (q.vocab || []).forEach(v => add(v, `Part 3 · ${t.label}`, t.isNew21)));
         });
       }
-      if (partKey === "part4" || partKey === "all") {
-        DATA.part4.forEach(t => t.paragraphs.forEach(p => (p.vocab || []).forEach(v => add(v, `Part 4 · ${t.label}`))));
+      if (partKey === "part4" || partKey === "all" || partKey === "new21") {
+        DATA.part4.forEach(t => t.paragraphs.forEach(p => (p.vocab || []).forEach(v => add(v, `Part 4 · ${t.label}`, t.isNew21))));
       }
       return list;
+    }
+
+    function renderKeywordBox(kws, label) {
+      if (!kws || !kws.length) return "";
+      const cleanList = kws.map(k => String(k || "").replace(/\s*\.\.\.\s*/g, ", ").trim()).filter(Boolean);
+      if (!cleanList.length) return "";
+      return `
+        <div class="kw-box">
+          <div style="font-weight:800; color:#854d0e;">🎯 ${label || "Từ khóa gợi ý (bấm 🔊 để nghe đọc)"}:</div>
+          <div class="kw-pills">
+            ${cleanList.map(k => `
+              <button class="kw-pill" onclick="speakEN('${jsStr(k)}')">🔊 ${esc(k)}</button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function saveBankBatch(filterKey) {
+      const bank = getPartVocabBank(filterKey);
+      let added = 0;
+      bank.forEach(v => {
+        if (!isVocabSaved(v.word)) {
+          state.savedVocab.unshift({
+            id: "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            word: v.word, meaning: v.meaning, source: v.source, mastered: false
+          });
+          added++;
+        }
+      });
+      saveState();
+      showToast(added ? `Đã lưu thêm ${added} từ vào Sổ Từ Vựng!` : "Tất cả từ trong nhóm này đã có trong Sổ!");
+      render();
     }
 
     function isVocabSaved(word) {
@@ -727,7 +784,7 @@
               const tp = getProg(t.id);
               return `
                 <button class="test-pill ${t.id === test.id ? "active" : ""}" onclick="selectTest('${partKey}','${t.id}')">
-                  ${esc(t.label)}${partKey === "part4" && t.shortTitle ? " · " + esc(t.shortTitle.slice(0, 18)) : ""}${tp.b1Done ? ' <span class="done-mark">✓</span>' : ""}
+                  ${esc(t.label)}${partKey === "part4" && t.shortTitle ? " · " + esc(t.shortTitle.slice(0, 18)) : ""}${t.isNew21 ? '<span class="new21-tag">21/12</span>' : ""}${tp.b1Done ? ' <span class="done-mark">✓</span>' : ""}
                 </button>
               `;
             }).join("")}
@@ -1001,7 +1058,7 @@
                 <button class="master-btn ${m ? "mastered" : ""}" onclick="toggleMasterItem('${it.id}')">${m ? "★ Đã thuộc" : "☆ Đánh dấu đã thuộc"}</button>
               </div>
               <div style="font-size:15.5px;">${esc(it.before)}<span class="kw-mark">${esc(it.answer)}</span>${esc(it.after)} <span class="muted">(${it.options.map(esc).join(" / ")})</span></div>
-              <div class="study-tip">🧠 <strong>Mẹo &amp; Bẫy:</strong> ${esc(it.tip)}</div>
+              ${renderKeywordBox(it.keywords, "Từ khóa gợi ý (bấm 🔊 nghe)")}<div class="study-tip">🧠 <strong>Mẹo &amp; Bẫy:</strong> ${esc(it.tip)}</div>
               <div style="margin-top:8px;">
                 <button class="btn btn-outline btn-sm" onclick="toggleVi('${it.id}')">${showVi ? "🙈 Ẩn bản dịch" : "👁 Hiện bản dịch tiếng Việt"}</button>
                 ${showVi ? `<div class="study-vi">🇻🇳 ${esc(it.viSummary)}</div>` : ""}
@@ -1024,7 +1081,7 @@
                 <strong>${i + 1}.</strong> ${highlightKeywords(s, [test.clues[i]], true)}
               </div>
             `).join("")}
-            <div class="study-tip">🧠 <strong>Logic móc nối:</strong>\n${esc(test.tip)}</div>
+            ${renderKeywordBox(test.clues, "Từ nối / Keyword gợi ý (bấm 🔊 nghe)")}<div class="study-tip">🧠 <strong>Logic móc nối:</strong>\n${esc(test.tip)}</div>
             <div style="margin-top:8px;">
               <button class="btn btn-outline btn-sm" onclick="toggleVi('${test.id}')">${showVi ? "🙈 Ẩn bản dịch" : "👁 Hiện bản dịch tiếng Việt"}</button>
               ${showVi ? `<div class="study-vi">🇻🇳 ${esc(test.viSummary)}</div>` : ""}
@@ -1056,7 +1113,7 @@
                 <strong>${q.num}. ${esc(q.question)} → <span style="color:var(--emerald);">${esc(ansPerson ? ansPerson.name : q.answer)}</span></strong>
                 <button class="master-btn ${m ? "mastered" : ""}" onclick="toggleMasterItem('${q.id}')">${m ? "★ Đã thuộc" : "☆ Đã thuộc"}</button>
               </div>
-              <div class="study-tip">🧠 <strong>Mẹo &amp; Dẫn chứng:</strong> ${esc(q.tip)}</div>
+              ${renderKeywordBox([q.evidence], "Dẫn chứng / Keyword gợi ý (bấm 🔊 nghe)")}<div class="study-tip">🧠 <strong>Mẹo &amp; Dẫn chứng:</strong> ${esc(q.tip)}</div>
               <div style="margin-top:7px;">
                 <button class="btn btn-outline btn-sm" onclick="toggleVi('${q.id}')">${showVi ? "🙈 Ẩn dịch" : "👁 Hiện dịch câu hỏi"}</button>
                 ${showVi ? `<div class="study-vi">🇻🇳 ${esc(q.viSummary)}</div>` : ""}
@@ -1075,7 +1132,7 @@
                 <button class="master-btn ${m ? "mastered" : ""}" onclick="toggleMasterItem('${para.id}')">${m ? "★ Đã thuộc" : "☆ Đã thuộc"}</button>
               </div>
               <div style="font-size:14.5px; line-height:1.65;">${highlightKeywords(para.text, para.keywords, true)}</div>
-              <div class="study-tip">🧠 <strong>Mẹo paraphrase &amp; Bẫy:</strong> ${esc(para.tip)}</div>
+              ${renderKeywordBox(para.keywords, "Từ khóa chốt tiêu đề (bấm 🔊 nghe)")}<div class="study-tip">🧠 <strong>Mẹo paraphrase &amp; Bẫy:</strong> ${esc(para.tip)}</div>
               <div style="margin-top:8px;">
                 <button class="btn btn-outline btn-sm" onclick="toggleVi('${para.id}')">${showVi ? "🙈 Ẩn bản dịch" : "👁 Hiện bản dịch tiếng Việt"}</button>
                 ${showVi ? `<div class="study-vi">🇻🇳 ${esc(para.viSummary)}</div>` : ""}
@@ -1421,12 +1478,72 @@
           <button class="btn btn-primary btn-sm" style="width:100%; margin-top:8px;" onclick="addCustomVocab()">+ Lưu vào Sổ Từ Vựng</button>
         </div>
         <div class="sub-tabs">
-          <button class="sub-tab ${state.vocabSub === "list" ? "active" : ""}" onclick="state.vocabSub='list'; saveState(); render();">📋 Tổng hợp</button>
-          <button class="sub-tab ${state.vocabSub === "flashcard" ? "active" : ""}" onclick="state.vocabSub='flashcard'; ui.vFcIndex=0; ui.vFcFlipped=false; saveState(); render();">🃏 Flashcard</button>
-          <button class="sub-tab ${state.vocabSub === "quiz" ? "active" : ""}" onclick="state.vocabSub='quiz'; startVocabQuiz(); saveState(); render();">⚡ Trắc nghiệm 4 đáp án</button>
+          <button class="sub-tab ${state.vocabSub === "bank" ? "active" : ""}" onclick="state.vocabSub='bank'; ui.bankFcIdx=0; ui.bankFcFlipped=false; saveState(); render();">📖 Kho Từ Bộ Đề</button>
+          <button class="sub-tab ${state.vocabSub === "list" ? "active" : ""}" onclick="state.vocabSub='list'; saveState(); render();">📋 Đã lưu (${total})</button>
+          <button class="sub-tab ${state.vocabSub === "flashcard" ? "active" : ""}" onclick="state.vocabSub='flashcard'; ui.vFcIndex=0; ui.vFcFlipped=false; saveState(); render();">🃏 Flashcard Đã lưu</button>
+          <button class="sub-tab ${state.vocabSub === "quiz" ? "active" : ""}" onclick="state.vocabSub='quiz'; startVocabQuiz(); saveState(); render();">⚡ Trắc nghiệm</button>
         </div>
       `;
-      if (!total) return html + `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:30px;">📝</div><strong>Sổ từ vựng đang trống</strong><p class="muted">Vào Bước 3 hoặc Flashcard ở bất kỳ Part nào để bấm <strong>+ Lưu</strong> nhé!</p></div>`;
+      if (state.vocabSub === "bank") {
+        const bankAll = getPartVocabBank(ui.bankFilter);
+        const q = (ui.bankSearch || "").toLowerCase();
+        const filtered = bankAll.filter(v => !q || v.word.toLowerCase().includes(q) || v.meaning.toLowerCase().includes(q));
+        return html + `
+          <div class="card" style="background:var(--primary-soft); border-color:var(--primary-border);">
+            <div class="flex-between" style="margin-bottom:8px;">
+              <strong style="color:var(--primary);">📖 Tổng hợp Từ vựng &amp; Nghĩa (${filtered.length} từ)</strong>
+              <button class="btn btn-primary btn-sm" onclick="saveBankBatch('${ui.bankFilter}')">+ Lưu tất cả vào Sổ</button>
+            </div>
+            <div class="filter-row" style="margin-bottom:8px;">
+              ${[["new21","🔥 Mới 21/12"],["all","Tất cả"],["part1","Part 1"],["part2","Part 2"],["part3","Part 3"],["part4","Part 4"]].map(([k, lbl]) => `
+                <button class="filter-pill ${ui.bankFilter === k ? "active" : ""}" onclick="ui.bankFilter='${k}'; ui.bankFcIdx=0; ui.bankFcFlipped=false; render();">${lbl}</button>
+              `).join("")}
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button class="btn ${ui.bankMode === "table" ? "btn-primary" : "btn-outline"} btn-sm" style="width:100%;" onclick="ui.bankMode='table'; render();">📋 Bảng Từ &amp; Nghĩa</button>
+              <button class="btn ${ui.bankMode === "flashcard" ? "btn-primary" : "btn-outline"} btn-sm" style="width:100%;" onclick="ui.bankMode='flashcard'; ui.bankFcIdx=0; ui.bankFcFlipped=false; render();">🃏 Học Flashcard ngay</button>
+            </div>
+          </div>
+          ${ui.bankMode === "table" ? `
+            <input class="input-field" placeholder="🔍 Tìm từ tiếng Anh hoặc nghĩa tiếng Việt..." value="${esc(ui.bankSearch)}" oninput="ui.bankSearch=this.value; render();" />
+            ${filtered.map(v => {
+              const saved = isVocabSaved(v.word);
+              return `
+                <div class="card flex-between" style="padding:11px 13px; margin-bottom:8px;">
+                  <div style="flex:1;">
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <button onclick="speakEN('${jsStr(v.word)}')" style="font-size:17px;">🔊</button>
+                      <strong style="font-size:15px; color:var(--primary);">${esc(v.word)}</strong>
+                      ${v.isNew21 ? '<span class="new21-tag">21/12</span>' : ''}
+                    </div>
+                    <div style="font-size:14px; margin-top:2px;">${esc(v.meaning)}</div>
+                    <div class="muted" style="font-size:11.5px;">${esc(v.source)}</div>
+                  </div>
+                  <button class="vocab-save-btn ${saved ? "saved" : ""}" onclick="toggleSaveVocab('${jsStr(v.word)}','${jsStr(v.meaning)}','${jsStr(v.source)}')">${saved ? "✓ Đã lưu" : "+ Lưu"}</button>
+                </div>
+              `;
+            }).join("")}
+          ` : (!filtered.length ? `<div class="card" style="text-align:center;">Không có từ nào trong bộ lọc này.</div>` : (() => {
+            if (ui.bankFcIdx >= filtered.length) ui.bankFcIdx = 0;
+            const c = filtered[ui.bankFcIdx];
+            return `
+              <div class="muted" style="text-align:center; margin-bottom:8px;">Thẻ ${ui.bankFcIdx + 1} / ${filtered.length} · ${esc(c.source)}</div>
+              <div class="fc-box" onclick="ui.bankFcFlipped=!ui.bankFcFlipped; render();">
+                ${!ui.bankFcFlipped ? `<div class="fc-word">${esc(c.word)}</div><div class="fc-hint">👆 Chạm để lật xem nghĩa tiếng Việt</div>` : `<div style="font-size:16px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">${esc(c.word)}</div><div class="fc-meaning">${esc(c.meaning)}</div><div class="fc-hint">${esc(c.source)}</div>`}
+              </div>
+              <div style="display:flex; gap:8px; margin-top:10px;">
+                <button class="btn btn-outline btn-sm" style="flex:1;" onclick="speakEN('${jsStr(c.word)}')">🔊 Nghe phát âm (en-GB)</button>
+                <button class="btn btn-soft btn-sm" style="flex:1;" onclick="toggleSaveVocab('${jsStr(c.word)}','${jsStr(c.meaning)}','${jsStr(c.source)}')">${isVocabSaved(c.word) ? "✓ Đã lưu Sổ" : "+ Lưu vào Sổ"}</button>
+              </div>
+              <div style="display:flex; gap:8px; margin-top:8px;">
+                <button class="btn btn-outline" style="flex:1;" onclick="ui.bankFcFlipped=false; ui.bankFcIdx=(ui.bankFcIdx - 1 + ${filtered.length}) % ${filtered.length}; render();">← Thẻ trước</button>
+                <button class="btn btn-emerald" style="flex:1;" onclick="ui.bankFcFlipped=false; ui.bankFcIdx=(ui.bankFcIdx + 1) % ${filtered.length}; render();">Thẻ tiếp →</button>
+              </div>
+            `;
+          })())}
+        `;
+      }
+      if (!total) return html + `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:30px;">📝</div><strong>Sổ từ vựng cá nhân đang trống</strong><p class="muted">Bạn có thể bấm sang tab <strong>📖 Kho Từ Bộ Đề</strong> ngay ở trên để xem toàn bộ từ vựng &amp; học Flashcard ngay, hoặc lưu từ ở Bước 3!</p></div>`;
       if (state.vocabSub === "list") {
         const q = (state.vocabSearch || "").toLowerCase();
         const list = state.savedVocab.filter(v => (state.vocabFilter === "review" ? !v.mastered : state.vocabFilter === "mastered" ? v.mastered : true) && (!q || v.word.toLowerCase().includes(q) || v.meaning.toLowerCase().includes(q)));
